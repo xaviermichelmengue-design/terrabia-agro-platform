@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tableau de bord Livreur - TERRABIA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Styles spécifiques au dashboard livreur */
+        :root {
+            --delivery-primary: #F2994A;
+            --delivery-secondary: #F2C94C;
+            --delivery-dark: #E67E22;
+            --delivery-light: #FFF3E0;
+        }
+        
+        .dashboard-container {
+            padding-top: 80px;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        
+        .dashboard-header {
+            background: linear-gradient(135deg, var(--delivery-primary) 0%, var(--delivery-dark) 100%);
+            color: white;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+        }
+        
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .welcome-section h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .welcome-section p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+        
+        .driver-status {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 15px 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #27AE60;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+        
+        .status-offline .status-dot {
+            background: #EB5757;
+        }
+        
+        .driver-earnings {
+            text-align: right;
+        }
+        
+        .earnings-amount {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .earnings-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .dashboard-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px 40px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid var(--delivery-primary);
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+        
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(242, 153, 74, 0.1);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+            color: var(--delivery-primary);
+        }
+        
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--delivery-primary);
+            margin: 10px 0;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .dashboard-main {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        @media (max-width: 992px) {
+            .dashboard-main {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .deliveries-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+        
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+        
+        .section-header h2 {
+            color: #333;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-header h2 i {
+            color: var(--delivery-primary);
+        }
+        
+        .deliveries-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 15px;
+        }
+        
+        .tab-button {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+        
+        .tab-button.active {
+            background: var(--delivery-primary);
+            color: white;
+        }
+        
+        .tab-button:hover:not(.active) {
+            background: rgba(242, 153, 74, 0.1);
+        }
+        
+        .deliveries-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .delivery-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            border-left: 4px solid var(--delivery-primary);
+            transition: transform 0.3s ease;
+        }
+        
+        .delivery-card:hover {
+            transform: translateX(5px);
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .delivery-card.pending {
+            border-left-color: #2D9CDB;
+        }
+        
+        .delivery-card.in-progress {
+            border-left-color: var(--delivery-secondary);
+        }
+        
+        .delivery-card.completed {
+            border-left-color: #27AE60;
+        }
+        
+        .delivery-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+        
+        .delivery-id {
+            font-weight: 600;
+            color: #333;
+            font-size: 1.1rem;
+        }
+        
+        .delivery-status {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .status-pending {
+            background: rgba(45, 156, 219, 0.1);
+            color: #2D9CDB;
+        }
+        
+        .status-in-progress {
+            background: rgba(242, 201, 76, 0.1);
+            color: var(--delivery-secondary);
+        }
+        
+        .status-completed {
+            background: rgba(39, 174, 96, 0.1);
+            color: #27AE60;
+        }
+        
+        .delivery-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .detail-item i {
+            color: var(--delivery-primary);
+            width: 20px;
+        }
+        
+        .delivery-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+        
+        .btn-accept {
+            background: var(--delivery-primary);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: background 0.3s ease;
+        }
+        
+        .btn-accept:hover {
+            background: var(--delivery-dark);
+        }
+        
+        .btn-details {
+            background: white;
+            color: var(--delivery-primary);
+            border: 2px solid var(--delivery-primary);
+            padding: 8px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-details:hover {
+            background: var(--delivery-primary);
+            color: white;
+        }
+        
+        .sidebar-section {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            margin-bottom: 25px;
+        }
+        
+        .sidebar-section h3 {
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .sidebar-section h3 i {
+            color: var(--delivery-primary);
+        }
+        
+        .map-preview {
+            height: 200px;
+            background: linear-gradient(45deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .route-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        
+        .route-step {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+        }
+        
+        .step-number {
+            width: 30px;
+            height: 30px;
+            background: var(--delivery-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        .step-content h4 {
+            margin: 0 0 5px 0;
+            color: #333;
+            font-size: 0.95rem;
+        }
+        
+        .step-content p {
+            margin: 0;
+            color: #666;
+            font-size: 0.85rem;
+        }
+        
+        .quick-stats {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+        
+        .quick-stat {
+            text-align: center;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .quick-stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--delivery-primary);
+            margin-bottom: 5px;
+        }
+        
+        .quick-stat-label {
+            font-size: 0.8rem;
+            color: #666;
+        }
+        
+        .quick-actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .quick-action-btn {
+            background: white;
+            border: 2px solid var(--delivery-primary);
+            padding: 25px 15px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .quick-action-btn:hover {
+            background: var(--delivery-primary);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(242, 153, 74, 0.3);
+        }
+        
+        .quick-action-btn:hover .action-icon {
+            background: white;
+            color: var(--delivery-primary);
+        }
+        
+        .action-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(242, 153, 74, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--delivery-primary);
+            transition: all 0.3s ease;
+        }
+        
+        .quick-action-btn h3 {
+            margin: 0;
+            font-size: 1rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .dashboard-header {
+                padding: 30px 15px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .driver-status {
+                justify-content: center;
+            }
+            
+            .welcome-section h1 {
+                font-size: 1.8rem;
+            }
+            
+            .dashboard-content {
+                padding: 0 15px 30px;
+            }
+            
+            .deliveries-section,
+            .sidebar-section {
+                padding: 20px;
+            }
+            
+            .delivery-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .delivery-actions {
+                flex-direction: column;
+            }
+            
+            .quick-actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .quick-actions-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .deliveries-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab-button {
+                flex: 1;
+                text-align: center;
+            }
+        }
+        
+        /* Animation pour les cartes */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .stat-card, .delivery-card, .sidebar-section {
+            animation: fadeInUp 0.5s ease forwards;
+        }
+        
+        .stat-card:nth-child(1) { animation-delay: 0.1s; }
+        .stat-card:nth-child(2) { animation-delay: 0.2s; }
+        .stat-card:nth-child(3) { animation-delay: 0.3s; }
+        .stat-card:nth-child(4) { animation-delay: 0.4s; }
+        
+        /* Badge pour nouvelles livraisons */
+        .delivery-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #EB5757;
+            color: white;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+        
+        .nav-item-with-badge {
+            position: relative;
+        }
+        
+        /* Style pour le bouton "Disponible/Indisponible" */
+        .availability-toggle {
+            background: rgba(255, 255, 255, 0.3);
+            border: 2px solid white;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .availability-toggle:hover {
+            background: white;
+            color: var(--delivery-primary);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html" class="logo">TERRABIA</a>
+                    <p class="tagline">Tableau de bord Livreur</p>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="delivery-dashboard.html" class="nav-link active">
+                        <i class="fas fa-tachometer-alt"></i> Tableau de bord
+                    </a>
+                    <a href="order-tracking.html" class="nav-link nav-item-with-badge">
+                        <i class="fas fa-map-marker-alt"></i> Suivi en direct
+                        <span class="delivery-badge" id="newDeliveriesBadge">2</span>
+                    </a>
+                    <a href="#earnings" class="nav-link">
+                        <i class="fas fa-money-bill-wave"></i> Gains
+                    </a>
+                    <a href="#history" class="nav-link">
+                        <i class="fas fa-history"></i> Historique
+                    </a>
+                    <a href="#profile" class="nav-link">
+                        <i class="fas fa-user-circle"></i> Profil
+                    </a>
+                    <button class="availability-toggle" id="availabilityToggle">
+                        <i class="fas fa-circle"></i> <span>Disponible</span>
+                    </button>
+                    <a href="#" class="btn btn-outline logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Déconnexion
+                    </a>
+                </div>
+                
+                <button class="nav-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Dashboard Main Content -->
+    <div class="dashboard-container">
+        <!-- Header avec bienvenue -->
+        <div class="dashboard-header">
+            <div class="header-content">
+                <div class="welcome-section">
+                    <h1 id="welcomeMessage">Bonjour, Livreur !</h1>
+                    <p>Gérez vos livraisons et optimisez vos trajets</p>
+                </div>
+                <div class="driver-status">
+                    <div class="status-indicator" id="statusIndicator">
+                        <div class="status-dot"></div>
+                        <span>En ligne</span>
+                    </div>
+                    <div class="driver-earnings">
+                        <div class="earnings-amount" id="todayEarnings">25,500 FCFA</div>
+                        <div class="earnings-label">Gains aujourd'hui</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contenu principal -->
+        <div class="dashboard-content">
+            <!-- Statistiques -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-shipping-fast"></i>
+                    </div>
+                    <div class="stat-value" id="totalDeliveries">42</div>
+                    <div class="stat-label">Livraisons totales</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="stat-value" id="completedDeliveries">38</div>
+                    <div class="stat-label">Livraisons terminées</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-value" id="driverRating">4.8</div>
+                    <div class="stat-label">Note moyenne</div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="stat-value" id="avgTime">32min</div>
+                    <div class="stat-label">Temps moyen/livraison</div>
+                </div>
+            </div>
+
+            <!-- Contenu principal avec sidebar -->
+            <div class="dashboard-main">
+                <!-- Section des livraisons -->
+                <div class="deliveries-section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-boxes"></i> Livraisons en attente</h2>
+                        <div class="deliveries-tabs">
+                            <button class="tab-button active" data-tab="all">Toutes (5)</button>
+                            <button class="tab-button" data-tab="pending">En attente (2)</button>
+                            <button class="tab-button" data-tab="in-progress">En cours (3)</button>
+                        </div>
+                    </div>
+                    
+                    <div class="deliveries-list" id="deliveriesList">
+                        <!-- Rempli dynamiquement par JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="sidebar">
+                    <!-- Carte de trajet -->
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-map-marked-alt"></i> Trajet actuel</h3>
+                        <div class="map-preview">
+                            <i class="fas fa-map" style="font-size: 2rem; margin-bottom: 10px;"></i>
+                            <div>Prévisualisation de la carte</div>
+                            <small>Intégration Google Maps</small>
+                        </div>
+                        <div class="route-info" id="currentRoute">
+                            <!-- Rempli dynamiquement -->
+                        </div>
+                    </div>
+                    
+                    <!-- Statistiques rapides -->
+                    <div class="sidebar-section">
+                        <h3><i class="fas fa-chart-line"></i> Aujourd'hui</h3>
+                        <div class="quick-stats">
+                            <div class="quick-stat">
+                                <div class="quick-stat-value" id="todayDeliveries">5</div>
+                                <div class="quick-stat-label">Livraisons</div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-value" id="todayDistance">42km</div>
+                                <div class="quick-stat-label">Distance</div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-value" id="todayHours">3.5h</div>
+                                <div class="quick-stat-label">Heures travaillées</div>
+                            </div>
+                            <div class="quick-stat">
+                                <div class="quick-stat-value" id="todayFuel">8L</div>
+                                <div class="quick-stat-label">Carburant estimé</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions rapides -->
+            <div class="quick-actions-grid">
+                <button class="quick-action-btn" id="btnAcceptAll">
+                    <div class="action-icon">
+                        <i class="fas fa-check-double"></i>
+                    </div>
+                    <h3>Accepter tout</h3>
+                </button>
+                
+                <button class="quick-action-btn" id="btnStartRoute">
+                    <div class="action-icon">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                    <h3>Démarrer trajet</h3>
+                </button>
+                
+                <a href="#earnings" class="quick-action-btn">
+                    <div class="action-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h3>Voir gains</h3>
+                </a>
+                
+                <button class="quick-action-btn" id="btnSupport">
+                    <div class="action-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>Support</h3>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Inclure les scripts -->
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Vérifier la connexion
+            const user = JSON.parse(localStorage.getItem('currentUser'));
+            
+            if (!user || user.role !== 'delivery') {
+                alert('Accès non autorisé. Connectez-vous en tant que livreur.');
+                window.location.href = 'login.html?role=delivery';
+                return;
+            }
+            
+            // Personnaliser le dashboard
+            personalizeDashboard(user);
+            
+            // Charger les données
+            loadDashboardData(user);
+            
+            // Initialiser les interactions
+            initInteractions();
+            
+            // Gestion de la déconnexion
+            setupLogoutButton();
+            
+            // Initialiser le menu mobile
+            initMobileMenu();
+        });
+        
+        function personalizeDashboard(user) {
+            // Personnaliser le message de bienvenue
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            const driverName = user.fullName || user.contactName || 'Livreur';
+            welcomeMessage.textContent = `Bonjour, ${driverName} !`;
+            
+            // Mettre à jour les gains du jour
+            updateTodayEarnings(user);
+            
+            // Mettre à jour le badge de nouvelles livraisons
+            updateNewDeliveriesBadge(user);
+        }
+        
+        function updateTodayEarnings(user) {
+            // Simuler des gains (dans une vraie app, viendrait d'une API)
+            const todayEarnings = Math.floor(Math.random() * 50000) + 10000;
+            document.getElementById('todayEarnings').textContent = 
+                todayEarnings.toLocaleString('fr-FR') + ' FCFA';
+        }
+        
+        function updateNewDeliveriesBadge(user) {
+            // Simuler de nouvelles livraisons
+            const hasNewDeliveries = true;
+            const badge = document.getElementById('newDeliveriesBadge');
+            
+            if (hasNewDeliveries) {
+                badge.style.display = 'flex';
+                badge.textContent = Math.floor(Math.random() * 5) + 1;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+        
+        function loadDashboardData(user) {
+            // Données simulées
+            const mockData = {
+                totalDeliveries: 42,
+                completedDeliveries: 38,
+                driverRating: 4.8,
+                avgTime: '32min',
+                todayDeliveries: 5,
+                todayDistance: '42km',
+                todayHours: '3.5h',
+                todayFuel: '8L',
+                deliveries: [
+                    {
+                        id: 'LIV-001',
+                        status: 'pending',
+                        from: 'Ferme Green Valley',
+                        to: 'Client: Jean Dupont',
+                        distance: '5.2km',
+                        estimatedTime: '15min',
+                        earnings: '2,500 FCFA',
+                        packages: 3,
+                        priority: 'normal'
+                    },
+                    {
+                        id: 'LIV-002',
+                        status: 'in-progress',
+                        from: 'Marché Central',
+                        to: 'Client: Marie Martin',
+                        distance: '3.8km',
+                        estimatedTime: '12min',
+                        earnings: '2,000 FCFA',
+                        packages: 2,
+                        priority: 'high'
+                    },
+                    {
+                        id: 'LIV-003',
+                        status: 'pending',
+                        from: 'Super U',
+                        to: 'Client: Pierre Lambert',
+                        distance: '7.5km',
+                        estimatedTime: '22min',
+                        earnings: '3,000 FCFA',
+                        packages: 5,
+                        priority: 'normal'
+                    },
+                    {
+                        id: 'LIV-004',
+                        status: 'completed',
+                        from: 'Boulangerie du Coin',
+                        to: 'Client: Sophie Bernard',
+                        distance: '2.3km',
+                        estimatedTime: '8min',
+                        earnings: '1,500 FCFA',
+                        packages: 1,
+                        priority: 'normal'
+                    }
+                ],
+                currentRoute: [
+                    { step: 1, action: 'Récupérer', location: 'Ferme Green Valley', time: '14:30' },
+                    { step: 2, action: 'Livrer', location: 'Client: Jean Dupont', time: '14:45' },
+                    { step: 3, action: 'Récupérer', location: 'Marché Central', time: '15:00' }
+                ]
+            };
+            
+            // Mettre à jour les statistiques
+            document.getElementById('totalDeliveries').textContent = mockData.totalDeliveries;
+            document.getElementById('completedDeliveries').textContent = mockData.completedDeliveries;
+            document.getElementById('driverRating').textContent = mockData.driverRating;
+            document.getElementById('avgTime').textContent = mockData.avgTime;
+            document.getElementById('todayDeliveries').textContent = mockData.todayDeliveries;
+            document.getElementById('todayDistance').textContent = mockData.todayDistance;
+            document.getElementById('todayHours').textContent = mockData.todayHours;
+            document.getElementById('todayFuel').textContent = mockData.todayFuel;
+            
+            // Remplir les livraisons
+            populateDeliveries(mockData.deliveries);
+            
+            // Remplir le trajet actuel
+            populateCurrentRoute(mockData.currentRoute);
+        }
+        
+        function populateDeliveries(deliveries) {
+            const deliveriesList = document.getElementById('deliveriesList');
+            deliveriesList.innerHTML = '';
+            
+            deliveries.forEach(delivery => {
+                const deliveryCard = document.createElement('div');
+                deliveryCard.className = `delivery-card ${delivery.status}`;
+                deliveryCard.innerHTML = `
+                    <div class="delivery-header">
+                        <div class="delivery-id">${delivery.id}</div>
+                        <span class="delivery-status status-${delivery.status}">
+                            ${getDeliveryStatusText(delivery.status)}
+                        </span>
+                    </div>
+                    <div class="delivery-details">
+                        <div class="detail-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong>De:</strong> ${delivery.from}
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-flag-checkered"></i>
+                            <div>
+                                <strong>À:</strong> ${delivery.to}
+                            </div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-road"></i>
+                            <div>${delivery.distance}</div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-clock"></i>
+                            <div>${delivery.estimatedTime}</div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <div><strong>${delivery.earnings}</strong></div>
+                        </div>
+                        <div class="detail-item">
+                            <i class="fas fa-box"></i>
+                            <div>${delivery.packages} colis</div>
+                        </div>
+                    </div>
+                    <div class="delivery-actions">
+                        ${delivery.status === 'pending' ? 
+                            `<button class="btn-accept" data-id="${delivery.id}">
+                                <i class="fas fa-check"></i> Accepter
+                            </button>` : 
+                            delivery.status === 'in-progress' ?
+                            `<button class="btn-accept" data-id="${delivery.id}">
+                                <i class="fas fa-check-circle"></i> Marquer comme livré
+                            </button>` : ''
+                        }
+                        <button class="btn-details" data-id="${delivery.id}">
+                            <i class="fas fa-info-circle"></i> Détails
+                        </button>
+                    </div>
+                `;
+                deliveriesList.appendChild(deliveryCard);
+            });
+        }
+        
+        function populateCurrentRoute(routeSteps) {
+            const routeContainer = document.getElementById('currentRoute');
+            routeContainer.innerHTML = '';
+            
+            routeSteps.forEach(step => {
+                const stepElement = document.createElement('div');
+                stepElement.className = 'route-step';
+                stepElement.innerHTML = `
+                    <div class="step-number">${step.step}</div>
+                    <div class="step-content">
+                        <h4>${step.action}</h4>
+                        <p>${step.location}</p>
+                        <small>${step.time}</small>
+                    </div>
+                `;
+                routeContainer.appendChild(stepElement);
+            });
+        }
+        
+        function getDeliveryStatusText(status) {
+            const statusMap = {
+                'pending': 'En attente',
+                'in-progress': 'En cours',
+                'completed': 'Terminée',
+                'cancelled': 'Annulée'
+            };
+            return statusMap[status] || status;
+        }
+        
+        function initInteractions() {
+            // Gestion des onglets
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const tab = this.dataset.tab;
+                    filterDeliveries(tab);
+                });
+            });
+            
+            // Gestion du toggle de disponibilité
+            const availabilityToggle = document.getElementById('availabilityToggle');
+            const statusDot = document.querySelector('.status-dot');
+            const statusText = document.querySelector('.status-indicator span');
+            
+            availabilityToggle.addEventListener('click', function() {
+                const isAvailable = statusDot.style.backgroundColor === 'rgb(39, 174, 96)';
+                
+                if (isAvailable) {
+                    // Passer en indisponible
+                    statusDot.style.backgroundColor = '#EB5757';
+                    statusText.textContent = 'Hors ligne';
+                    statusDot.parentElement.classList.add('status-offline');
+                    availabilityToggle.innerHTML = '<i class="fas fa-circle"></i> <span>Indisponible</span>';
+                    availabilityToggle.style.background = 'rgba(235, 87, 87, 0.3)';
+                    availabilityToggle.style.borderColor = '#EB5757';
+                    
+                    alert('Vous êtes maintenant marqué comme indisponible. Vous ne recevrez pas de nouvelles livraisons.');
+                } else {
+                    // Passer en disponible
+                    statusDot.style.backgroundColor = '#27AE60';
+                    statusText.textContent = 'En ligne';
+                    statusDot.parentElement.classList.remove('status-offline');
+                    availabilityToggle.innerHTML = '<i class="fas fa-circle"></i> <span>Disponible</span>';
+                    availabilityToggle.style.background = 'rgba(255, 255, 255, 0.3)';
+                    availabilityToggle.style.borderColor = 'white';
+                    
+                    alert('Vous êtes maintenant disponible pour de nouvelles livraisons !');
+                }
+            });
+            
+            // Gestion des boutons d'actions rapides
+            document.getElementById('btnAcceptAll').addEventListener('click', function() {
+                if (confirm('Accepter toutes les livraisons en attente ?')) {
+                    alert('Toutes les livraisons ont été acceptées !');
+                    // Ici, on ferait une requête API pour accepter toutes les livraisons
+                }
+            });
+            
+            document.getElementById('btnStartRoute').addEventListener('click', function() {
+                alert('Navigation démarrée ! Redirection vers l\'application de navigation...');
+                // Ici, on ouvrirait Google Maps ou Waze avec l'itinéraire
+            });
+            
+            document.getElementById('btnSupport').addEventListener('click', function() {
+                alert('Service support livreur : +237 699 999 999 (disponible 24h/24)');
+            });
+            
+            // Délégation d'événements pour les boutons des livraisons
+            document.addEventListener('click', function(e) {
+                // Bouton Accepter
+                if (e.target.closest('.btn-accept')) {
+                    const button = e.target.closest('.btn-accept');
+                    const deliveryId = button.dataset.id;
+                    acceptDelivery(deliveryId);
+                }
+                
+                // Bouton Détails
+                if (e.target.closest('.btn-details')) {
+                    const button = e.target.closest('.btn-details');
+                    const deliveryId = button.dataset.id;
+                    showDeliveryDetails(deliveryId);
+                }
+            });
+        }
+        
+        function filterDeliveries(filter) {
+            const allCards = document.querySelectorAll('.delivery-card');
+            
+            allCards.forEach(card => {
+                if (filter === 'all') {
+                    card.style.display = 'block';
+                } else {
+                    if (card.classList.contains(filter)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                }
+            });
+        }
+        
+        function acceptDelivery(deliveryId) {
+            alert(`Livraison ${deliveryId} acceptée ! Elle apparaît maintenant dans "En cours".`);
+            // Ici, on ferait une requête API pour accepter la livraison
+        }
+        
+        function showDeliveryDetails(deliveryId) {
+            alert(`Détails de la livraison ${deliveryId}:\n\n• Contenu: Produits agricoles frais\n• Instructions: Livrer à la porte\n• Contact client: +237 6XX XX XX XX\n• Notes: Produits fragiles, manipuler avec soin`);
+        }
+        
+        function setupLogoutButton() {
+            const logoutBtn = document.querySelector('.logout-btn');
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (typeof logout === 'function') {
+                        logout();
+                    } else {
+                        localStorage.removeItem('currentUser');
+                        window.location.href = 'index.html';
+                    }
+                });
+            }
+        }
+        
+        function initMobileMenu() {
+            const navToggle = document.getElementById('navToggle');
+            const navMenu = document.getElementById('navMenu');
+            
+            if (navToggle && navMenu) {
+                navToggle.addEventListener('click', () => {
+                    navMenu.classList.toggle('active');
+                    navToggle.innerHTML = navMenu.classList.contains('active') 
+                        ? '<i class="fas fa-times"></i>' 
+                        : '<i class="fas fa-bars"></i>';
+                });
+            }
+        }
+        
+        // Simuler des mises à jour en temps réel
+        setInterval(() => {
+            // Simuler une nouvelle livraison
+            const random = Math.random();
+            if (random > 0.7) {
+                updateNewDeliveriesBadge({});
+                console.log('Nouvelle livraison disponible !');
+            }
+        }, 60000); // Toutes les minutes
+    </script>
+</body>
+</html>

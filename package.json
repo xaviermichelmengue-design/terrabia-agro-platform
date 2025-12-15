@@ -1,0 +1,19 @@
+{
+  "name": "terrabia-agro-platform",
+  "version": "1.0.0",
+  "description": "Multi-vendor agricultural marketplace for Cameroon",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "keywords": ["agriculture", "marketplace", "cameroon", "ecommerce"],
+  "author": "TERRABIA Team - Master 1 INF4077",
+  "license": "MIT"
+}

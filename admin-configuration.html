@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraBia - System Configuration</title>
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Configuration Page Specific Styles */
+        .config-container {
+            background: var(--admin-card-bg);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--admin-shadow);
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .config-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--admin-primary);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--admin-border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .config-title i {
+            color: var(--admin-secondary);
+        }
+
+        .config-section {
+            margin-bottom: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid var(--admin-primary);
+        }
+
+        .section-header {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--admin-text);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--admin-border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-header i {
+            color: var(--admin-primary);
+            width: 20px;
+        }
+
+        .config-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+
+        .config-group {
+            margin-bottom: 20px;
+        }
+
+        .config-label {
+            display: block;
+            font-weight: 500;
+            color: var(--admin-text);
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .config-label i {
+            color: var(--admin-primary);
+            margin-right: 8px;
+        }
+
+        .config-input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--admin-border);
+            border-radius: 8px;
+            font-size: 14px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .config-input:focus {
+            outline: none;
+            border-color: var(--admin-primary);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .config-select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--admin-border);
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .config-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--admin-border);
+            border-radius: 8px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 30px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 22px;
+            width: 22px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--admin-primary);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(30px);
+        }
+
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .config-description {
+            font-size: 13px;
+            color: var(--admin-text-light);
+            margin-top: 8px;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .config-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 1px solid var(--admin-border);
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-save:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.2);
+        }
+
+        .btn-save:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-reset {
+            background: #f5f5f5;
+            color: var(--admin-text);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-reset:hover {
+            background: #e0e0e0;
+        }
+
+        .config-card {
+            background: white;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .config-card h4 {
+            color: var(--admin-text);
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 18px;
+            height: 18px;
+        }
+
+        .notification-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: white;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            border: 1px solid var(--admin-border);
+        }
+
+        .notification-info h5 {
+            color: var(--admin-text);
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .notification-info p {
+            color: var(--admin-text-light);
+            font-size: 12px;
+        }
+
+        .save-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+            font-size: 13px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .save-status.show {
+            opacity: 1;
+        }
+
+        .save-status.success {
+            color: var(--admin-success);
+        }
+
+        .save-status.error {
+            color: var(--admin-danger);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .config-container {
+                padding: 25px;
+            }
+            
+            .config-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .config-section {
+                padding: 20px;
+            }
+            
+            .config-actions {
+                flex-direction: column;
+            }
+            
+            .btn-save, .btn-reset {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .config-container {
+                padding: 20px;
+            }
+            
+            .config-title {
+                font-size: 20px;
+            }
+            
+            .section-header {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <div class="admin-logo">
+                    <i class="fas fa-leaf"></i>
+                    <h2>TerraBia</h2>
+                </div>
+                <div class="admin-subtitle">Administration</div>
+                
+                <div class="admin-user-info">
+                    <div class="admin-user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="admin-user-details">
+                        <h3>Admin User</h3>
+                        <p>System Administrator</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="admin-sidebar-menu">
+                <ul>
+                    <li>
+                        <a href="admin-dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-users.html">
+                            <i class="fas fa-users"></i>
+                            <span>User Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-notifications.html">
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications</span>
+                            <span class="notification-badge">3</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-add-agency.html">
+                            <i class="fas fa-truck"></i>
+                            <span>Add Agency</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="admin-configuration.html">
+                            <i class="fas fa-sliders-h"></i>
+                            <span>Configuration</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <a href="index.html" class="admin-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main-content">
+            <!-- Header -->
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>System Configuration</h1>
+                    <p>Manage platform settings and configurations</p>
+                </div>
+                <div class="admin-header-right">
+                    <div class="config-save-status" id="saveStatus"></div>
+                </div>
+            </div>
+
+            <!-- Configuration Container -->
+            <div class="config-container">
+                <h2 class="config-title">
+                    <i class="fas fa-sliders-h"></i> Platform Configuration
+                </h2>
+
+                <!-- General Settings -->
+                <div class="config-section">
+                    <div class="section-header">
+                        <i class="fas fa-cog"></i>
+                        <span>General Settings</span>
+                    </div>
+                    
+                    <div class="config-grid">
+                        <div class="config-group">
+                            <label class="config-label">
+                                <i class="fas fa-globe"></i>
+                                Platform Name
+                            </label>
+                            <input type="text" 
+                                   class="config-input" 
+                                   id="platformName" 
+                                   value="TerraBia AgroDelivery"
+                                   placeholder="Enter platform name">
+                            <div class="config-description">
+                                The name displayed across the platform
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <label class="config-label">
+                                <i class="fas fa-language"></i>
+                                Default Language
+                            </label>
+                            <select class="config-select" id="defaultLanguage">
+                                <option value="en" selected>English</option>
+                                <option value="fr">French</option>
+                                <option value="es">Spanish</option>
+                                <option value="pt">Portuguese</option>
+                            </select>
+                            <div class="config-description">
+                                Default language for new users
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-grid">
+                        <div class="config-group">
+                            <label class="config-label">
+                                <i class="fas fa-clock"></i>
+                                Time Zone
+                            </label>
+                            <select class="config-select" id="timeZone">
+                                <option value="UTC+1" selected>UTC+1 (West Africa Time)</option>
+                                <option value="UTC+0">UTC+0 (GMT)</option>
+                                <option value="UTC+2">UTC+2 (Central Africa Time)</option>
+                            </select>
+                        </div>
+
+                        <div class="config-group">
+                            <label class="config-label">
+                                <i class="fas fa-calendar-alt"></i>
+                                Date Format
+                            </label>
+                            <select class="config-select" id="dateFormat">
+                                <option value="DD/MM/YYYY" selected>DD/MM/YYYY</option>
+                                <option value="MM/DD/YYYY">MM/DD/YYYY</option>
+                                <option value="YYYY-MM-DD">YYYY-MM-DD</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Delivery Settings -->
+                <div class="config-section">
+                    <div class="section-header">
+                        <i class="fas fa-truck"></i>
+                        <span>Delivery Configuration</span>
+                    </div>
+                    
+                    <div class="config-card">
+                        <h4>Delivery Radius & Pricing</h4>
+                        
+                        <div class="config-grid">
+                            <div class="config-group">
+                                <label class="config-label">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Default Delivery Radius (km)
+                                </label>
+                                <input type="number" 
+                                       class="config-input" 
+                                       id="deliveryRadius" 
+                                       value="50"
+                                       min="1" 
+                                       max="500">
+                                <div class="config-description">
+                                    Maximum delivery distance from pickup point
+                                </div>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-label">
+                                    <i class="fas fa-money-bill-wave"></i>
+                                    Base Delivery Fee (FCFA)
+                                </label>
+                                <input type="number" 
+                                       class="config-input" 
+                                       id="baseFee" 
+                                       value="1000"
+                                       min="0">
+                            </div>
+                        </div>
+
+                        <div class="config-grid">
+                            <div class="config-group">
+                                <label class="config-label">
+                                    <i class="fas fa-road"></i>
+                                    Price Per Kilometer (FCFA/km)
+                                </label>
+                                <input type="number" 
+                                       class="config-input" 
+                                       id="pricePerKm" 
+                                       value="50"
+                                       min="0" 
+                                       step="10">
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-label">
+                                    <i class="fas fa-weight-hanging"></i>
+                                    Weight Limit (kg)
+                                </label>
+                                <input type="number" 
+                                       class="config-input" 
+                                       id="weightLimit" 
+                                       value="100"
+                                       min="1" 
+                                       step="5">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-card" style="margin-top: 20px;">
+                        <h4>Delivery Time Settings</h4>
+                        
+                        <div class="config-grid">
+                            <div class="config-group">
+                                <label class="toggle-label">
+                                    <span>Enable Express Delivery</span>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="expressDelivery" checked>
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </label>
+                                <div class="config-description">
+                                    Allow users to choose express/same-day delivery
+                                </div>
+                            </div>
+
+                            <div class="config-group">
+                                <label class="config-label">
+                                    <i class="fas fa-bolt"></i>
+                                    Express Delivery Fee Multiplier
+                                </label>
+                                <input type="number" 
+                                       class="config-input" 
+                                       id="expressMultiplier" 
+                                       value="1.5"
+                                       min="1" 
+                                       max="3" 
+                                       step="0.1">
+                                <div class="config-description">
+                                    Express delivery price multiplier (e.g., 1.5x = 50% extra)
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <label class="config-label">
+                                <i class="fas fa-clock"></i>
+                                Delivery Time Windows
+                            </label>
+                            <textarea class="config-textarea" id="deliveryWindows">
+Morning: 8:00 - 12:00
+Afternoon: 13:00 - 17:00
+Evening: 18:00 - 21:00
+                            </textarea>
+                            <div class="config-description">
+                                Define available delivery time slots (one per line)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Notification Settings -->
+                <div class="config-section">
+                    <div class="section-header">
+                        <i class="fas fa-bell"></i>
+                        <span>Notification Settings</span>
+                    </div>
+                    
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h5>Order Status Updates</h5>
+                            <p>Notify users when order status changes</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifyOrderStatus" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h5>Delivery Assignment</h5>
+                            <p>Notify delivery agencies when assigned new orders</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifyDeliveryAssign" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="notification-item">
+                        <div class="notification-info">
+                            <h5>Payment Confirmations</h5>
+                            <p>Send payment confirmation notifications</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="notifyPayment" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="config-card" style="margin-top: 20px;">
+                        <h4>Notification Methods</h4>
+                        
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="notificationMethod" value="email" checked>
+                                <span>Email Notifications Only</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="notificationMethod" value="sms">
+                                <span>SMS Notifications Only</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="notificationMethod" value="both">
+                                <span>Both Email and SMS</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="notificationMethod" value="push">
+                                <span>Push Notifications (Mobile App)</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Security Settings -->
+                <div class="config-section">
+                    <div class="section-header">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Security & Authentication</span>
+                    </div>
+                    
+                    <div class="config-grid">
+                        <div class="config-group">
+                            <label class="toggle-label">
+                                <span>Require Email Verification</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="emailVerification" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </label>
+                            <div class="config-description">
+                                New users must verify email before using platform
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <label class="toggle-label">
+                                <span>Two-Factor Authentication</span>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="twoFactorAuth">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </label>
+                            <div class="config-description">
+                                Require 2FA for admin accounts
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-grid">
+                        <div class="config-group">
+                            <label class="config-label">
+                                <i class="fas fa-key"></i>
+                                Session Timeout (minutes)
+                            </label>
+                            <input type="number" 
+                                   class="config-input" 
+                                   id="sessionTimeout" 
+                                   value="30"
+                                   min="5" 
+                                   max="480">
+                            <div class="config-description">
+                                Automatic logout after inactivity
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <label class="config-label">
+                                <i class="fas fa-lock"></i>
+                                Password Policy
+                            </label>
+                            <select class="config-select" id="passwordPolicy">
+                                <option value="standard" selected>Standard (8+ characters)</option>
+                                <option value="medium">Medium (10+ chars, mixed case)</option>
+                                <option value="strong">Strong (12+ chars, symbols)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- System Maintenance -->
+                <div class="config-section">
+                    <div class="section-header">
+                        <i class="fas fa-tools"></i>
+                        <span>System Maintenance</span>
+                    </div>
+                    
+                    <div class="config-grid">
+                        <div class="config-group">
+                            <label class="config-label">
+                                <i class="fas fa-database"></i>
+                                Data Retention (months)
+                            </label>
+                            <input type="number" 
+                                   class="config-input" 
+                                   id="dataRetention" 
+                                   value="24"
+                                   min="1" 
+                                   max="60">
+                            <div class="config-description">
+                                Keep order history for X months
+                            </div>
+                        </div>
+
+                        <div class="config-group">
+                            <label class="config-label">
+                                <i class="fas fa-trash-alt"></i>
+                                Auto-Delete Inactive Users (months)
+                            </label>
+                            <input type="number" 
+                                   class="config-input" 
+                                   id="inactiveUserMonths" 
+                                   value="12"
+                                   min="1" 
+                                   max="36">
+                            <div class="config-description">
+                                Delete users inactive for X months
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label class="toggle-label">
+                            <span>Enable Maintenance Mode</span>
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="maintenanceMode">
+                                <span class="toggle-slider"></span>
+                            </label>
+                        </label>
+                        <div class="config-description">
+                            When enabled, only admins can access the platform
+                        </div>
+                    </div>
+
+                    <div class="config-group">
+                        <label class="config-label">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            Maintenance Message
+                        </label>
+                        <textarea class="config-textarea" id="maintenanceMessage" 
+                                  placeholder="Platform will be back online shortly..." 
+                                  disabled>
+The platform is currently undergoing scheduled maintenance. We'll be back online shortly. Thank you for your patience.
+                        </textarea>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="config-actions">
+                    <button type="button" class="btn-reset" onclick="resetToDefaults()">
+                        <i class="fas fa-undo"></i> Reset to Defaults
+                    </button>
+                    <button type="button" class="btn-save" id="saveBtn" onclick="saveConfiguration()">
+                        <i class="fas fa-save"></i> Save All Changes
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Configuration Manager
+        const configManager = {
+            // Configuration data
+            config: {
+                general: {
+                    platformName: 'TerraBia AgroDelivery',
+                    defaultLanguage: 'en',
+                    timeZone: 'UTC+1',
+                    dateFormat: 'DD/MM/YYYY'
+                },
+                delivery: {
+                    deliveryRadius: 50,
+                    baseFee: 1000,
+                    pricePerKm: 50,
+                    weightLimit: 100,
+                    expressDelivery: true,
+                    expressMultiplier: 1.5,
+                    deliveryWindows: 'Morning: 8:00 - 12:00\nAfternoon: 13:00 - 17:00\nEvening: 18:00 - 21:00'
+                },
+                notifications: {
+                    orderStatus: true,
+                    deliveryAssign: true,
+                    payment: true,
+                    method: 'email'
+                },
+                security: {
+                    emailVerification: true,
+                    twoFactorAuth: false,
+                    sessionTimeout: 30,
+                    passwordPolicy: 'standard'
+                },
+                maintenance: {
+                    dataRetention: 24,
+                    inactiveUserMonths: 12,
+                    maintenanceMode: false,
+                    maintenanceMessage: 'The platform is currently undergoing scheduled maintenance. We\'ll be back online shortly. Thank you for your patience.'
+                }
+            },
+
+            // Initialize configuration
+            init: function() {
+                this.loadConfiguration();
+                this.setupEventListeners();
+                this.updateMaintenanceMessageState();
+            },
+
+            // Load configuration from localStorage or use defaults
+            loadConfiguration: function() {
+                const savedConfig = localStorage.getItem('terraBiaConfig');
+                if (savedConfig) {
+                    try {
+                        this.config = JSON.parse(savedConfig);
+                    } catch (e) {
+                        console.error('Error loading configuration:', e);
+                    }
+                }
+                this.populateForm();
+            },
+
+            // Populate form with current configuration
+            populateForm: function() {
+                // General Settings
+                document.getElementById('platformName').value = this.config.general.platformName;
+                document.getElementById('defaultLanguage').value = this.config.general.defaultLanguage;
+                document.getElementById('timeZone').value = this.config.general.timeZone;
+                document.getElementById('dateFormat').value = this.config.general.dateFormat;
+
+                // Delivery Settings
+                document.getElementById('deliveryRadius').value = this.config.delivery.deliveryRadius;
+                document.getElementById('baseFee').value = this.config.delivery.baseFee;
+                document.getElementById('pricePerKm').value = this.config.delivery.pricePerKm;
+                document.getElementById('weightLimit').value = this.config.delivery.weightLimit;
+                document.getElementById('expressDelivery').checked = this.config.delivery.expressDelivery;
+                document.getElementById('expressMultiplier').value = this.config.delivery.expressMultiplier;
+                document.getElementById('deliveryWindows').value = this.config.delivery.deliveryWindows;
+
+                // Notification Settings
+                document.getElementById('notifyOrderStatus').checked = this.config.notifications.orderStatus;
+                document.getElementById('notifyDeliveryAssign').checked = this.config.notifications.deliveryAssign;
+                document.getElementById('notifyPayment').checked = this.config.notifications.payment;
+                document.querySelector(`input[name="notificationMethod"][value="${this.config.notifications.method}"]`).checked = true;
+
+                // Security Settings
+                document.getElementById('emailVerification').checked = this.config.security.emailVerification;
+                document.getElementById('twoFactorAuth').checked = this.config.security.twoFactorAuth;
+                document.getElementById('sessionTimeout').value = this.config.security.sessionTimeout;
+                document.getElementById('passwordPolicy').value = this.config.security.passwordPolicy;
+
+                // Maintenance Settings
+                document.getElementById('dataRetention').value = this.config.maintenance.dataRetention;
+                document.getElementById('inactiveUserMonths').value = this.config.maintenance.inactiveUserMonths;
+                document.getElementById('maintenanceMode').checked = this.config.maintenance.maintenanceMode;
+                document.getElementById('maintenanceMessage').value = this.config.maintenance.maintenanceMessage;
+            },
+
+            // Setup event listeners
+            setupEventListeners: function() {
+                // Maintenance mode toggle
+                document.getElementById('maintenanceMode').addEventListener('change', (e) => {
+                    this.updateMaintenanceMessageState();
+                });
+
+                // Auto-save on some changes
+                const autoSaveElements = [
+                    'platformName', 'defaultLanguage', 'timeZone', 'dateFormat',
+                    'deliveryRadius', 'baseFee', 'pricePerKm', 'weightLimit',
+                    'expressMultiplier', 'sessionTimeout', 'dataRetention',
+                    'inactiveUserMonths', 'maintenanceMessage'
+                ];
+
+                autoSaveElements.forEach(id => {
+                    const element = document.getElementById(id);
+                    if (element) {
+                        element.addEventListener('input', () => {
+                            this.autoSave();
+                        });
+                    }
+                });
+
+                // Toggle switches
+                const toggles = document.querySelectorAll('input[type="checkbox"]');
+                toggles.forEach(toggle => {
+                    toggle.addEventListener('change', () => {
+                        this.autoSave();
+                    });
+                });
+
+                // Radio buttons
+                const radios = document.querySelectorAll('input[type="radio"]');
+                radios.forEach(radio => {
+                    radio.addEventListener('change', () => {
+                        this.autoSave();
+                    });
+                });
+
+                // Select elements
+                const selects = document.querySelectorAll('select');
+                selects.forEach(select => {
+                    select.addEventListener('change', () => {
+                        this.autoSave();
+                    });
+                });
+
+                // Keyboard shortcuts
+                document.addEventListener('keydown', (e) => {
+                    if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                        e.preventDefault();
+                        this.saveConfiguration();
+                    }
+                });
+            },
+
+            // Update maintenance message state
+            updateMaintenanceMessageState: function() {
+                const maintenanceMode = document.getElementById('maintenanceMode').checked;
+                const messageField = document.getElementById('maintenanceMessage');
+                messageField.disabled = !maintenanceMode;
+            },
+
+            // Auto-save configuration
+            autoSave: function() {
+                this.collectFormData();
+                this.saveToLocalStorage();
+                this.showSaveStatus('Auto-saved successfully', 'success');
+            },
+
+            // Collect form data
+            collectFormData: function() {
+                // General Settings
+                this.config.general.platformName = document.getElementById('platformName').value;
+                this.config.general.defaultLanguage = document.getElementById('defaultLanguage').value;
+                this.config.general.timeZone = document.getElementById('timeZone').value;
+                this.config.general.dateFormat = document.getElementById('dateFormat').value;
+
+                // Delivery Settings
+                this.config.delivery.deliveryRadius = parseInt(document.getElementById('deliveryRadius').value) || 50;
+                this.config.delivery.baseFee = parseInt(document.getElementById('baseFee').value) || 1000;
+                this.config.delivery.pricePerKm = parseInt(document.getElementById('pricePerKm').value) || 50;
+                this.config.delivery.weightLimit = parseInt(document.getElementById('weightLimit').value) || 100;
+                this.config.delivery.expressDelivery = document.getElementById('expressDelivery').checked;
+                this.config.delivery.expressMultiplier = parseFloat(document.getElementById('expressMultiplier').value) || 1.5;
+                this.config.delivery.deliveryWindows = document.getElementById('deliveryWindows').value;
+
+                // Notification Settings
+                this.config.notifications.orderStatus = document.getElementById('notifyOrderStatus').checked;
+                this.config.notifications.deliveryAssign = document.getElementById('notifyDeliveryAssign').checked;
+                this.config.notifications.payment = document.getElementById('notifyPayment').checked;
+                const selectedMethod = document.querySelector('input[name="notificationMethod"]:checked');
+                this.config.notifications.method = selectedMethod ? selectedMethod.value : 'email';
+
+                // Security Settings
+                this.config.security.emailVerification = document.getElementById('emailVerification').checked;
+                this.config.security.twoFactorAuth = document.getElementById('twoFactorAuth').checked;
+                this.config.security.sessionTimeout = parseInt(document.getElementById('sessionTimeout').value) || 30;
+                this.config.security.passwordPolicy = document.getElementById('passwordPolicy').value;
+
+                // Maintenance Settings
+                this.config.maintenance.dataRetention = parseInt(document.getElementById('dataRetention').value) || 24;
+                this.config.maintenance.inactiveUserMonths = parseInt(document.getElementById('inactiveUserMonths').value) || 12;
+                this.config.maintenance.maintenanceMode = document.getElementById('maintenanceMode').checked;
+                this.config.maintenance.maintenanceMessage = document.getElementById('maintenanceMessage').value;
+            },
+
+            // Save to localStorage
+            saveToLocalStorage: function() {
+                try {
+                    localStorage.setItem('terraBiaConfig', JSON.stringify(this.config));
+                    return true;
+                } catch (e) {
+                    console.error('Error saving configuration:', e);
+                    return false;
+                }
+            },
+
+            // Save configuration
+            saveConfiguration: function() {
+                const saveBtn = document.getElementById('saveBtn');
+                
+                // Disable button and show loading
+                const originalText = saveBtn.innerHTML;
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+                // Collect data
+                this.collectFormData();
+
+                // Simulate API call
+                setTimeout(() => {
+                    // Save to localStorage
+                    const success = this.saveToLocalStorage();
+                    
+                    if (success) {
+                        this.showSaveStatus('Configuration saved successfully!', 'success');
+                        
+                        // Log to console for debugging
+                        console.log('Configuration saved:', this.config);
+                        
+                        // Show notification
+                        this.showNotification('Configuration has been saved successfully.', 'success');
+                    } else {
+                        this.showSaveStatus('Error saving configuration', 'error');
+                        this.showNotification('Failed to save configuration. Please try again.', 'error');
+                    }
+
+                    // Re-enable button
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = originalText;
+                }, 1000);
+            },
+
+            // Reset to defaults
+            resetToDefaults: function() {
+                if (confirm('Are you sure you want to reset all settings to default values? This cannot be undone.')) {
+                    // Reset configuration
+                    this.config = {
+                        general: {
+                            platformName: 'TerraBia AgroDelivery',
+                            defaultLanguage: 'en',
+                            timeZone: 'UTC+1',
+                            dateFormat: 'DD/MM/YYYY'
+                        },
+                        delivery: {
+                            deliveryRadius: 50,
+                            baseFee: 1000,
+                            pricePerKm: 50,
+                            weightLimit: 100,
+                            expressDelivery: true,
+                            expressMultiplier: 1.5,
+                            deliveryWindows: 'Morning: 8:00 - 12:00\nAfternoon: 13:00 - 17:00\nEvening: 18:00 - 21:00'
+                        },
+                        notifications: {
+                            orderStatus: true,
+                            deliveryAssign: true,
+                            payment: true,
+                            method: 'email'
+                        },
+                        security: {
+                            emailVerification: true,
+                            twoFactorAuth: false,
+                            sessionTimeout: 30,
+                            passwordPolicy: 'standard'
+                        },
+                        maintenance: {
+                            dataRetention: 24,
+                            inactiveUserMonths: 12,
+                            maintenanceMode: false,
+                            maintenanceMessage: 'The platform is currently undergoing scheduled maintenance. We\'ll be back online shortly. Thank you for your patience.'
+                        }
+                    };
+
+                    // Update form
+                    this.populateForm();
+                    
+                    // Save to localStorage
+                    this.saveToLocalStorage();
+                    
+                    // Show success message
+                    this.showSaveStatus('Settings reset to defaults', 'success');
+                    this.showNotification('All settings have been reset to default values.', 'info');
+                }
+            },
+
+            // Show save status
+            showSaveStatus: function(message, type) {
+                const saveStatus = document.getElementById('saveStatus');
+                saveStatus.textContent = message;
+                saveStatus.className = `save-status show ${type}`;
+                
+                setTimeout(() => {
+                    saveStatus.classList.remove('show');
+                }, 3000);
+            },
+
+            // Show notification
+            showNotification: function(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = 'admin-notification';
+                notification.innerHTML = `
+                    <div class="notification-content">
+                        <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+
+                Object.assign(notification.style, {
+                    position: 'fixed',
+                    top: '20px',
+                    right: '20px',
+                    padding: '15px 20px',
+                    borderRadius: '8px',
+                    background: type === 'success' ? '#d4edda' : 
+                               type === 'error' ? '#f8d7da' : '#d1ecf1',
+                    color: type === 'success' ? '#155724' : 
+                          type === 'error' ? '#721c24' : '#0c5460',
+                    border: type === 'success' ? '1px solid #c3e6cb' : 
+                            type === 'error' ? '1px solid #f5c6cb' : '1px solid #bee5eb',
+                    boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                    zIndex: '1000',
+                    animation: 'slideIn 0.3s ease',
+                    minWidth: '300px',
+                    maxWidth: '400px'
+                });
+
+                document.body.appendChild(notification);
+
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 5000);
+            },
+
+            // Export configuration
+            exportConfiguration: function() {
+                const dataStr = JSON.stringify(this.config, null, 2);
+                const dataUri = 'data:application/json;charset=utf-8,'+ encodeURIComponent(dataStr);
+                
+                const exportFileDefaultName = 'terraBia-config-'+ new Date().toISOString().split('T')[0] +'.json';
+                
+                const linkElement = document.createElement('a');
+                linkElement.setAttribute('href', dataUri);
+                linkElement.setAttribute('download', exportFileDefaultName);
+                linkElement.click();
+                
+                this.showNotification('Configuration exported successfully', 'success');
+            },
+
+            // Import configuration
+            importConfiguration: function(file) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    try {
+                        const importedConfig = JSON.parse(e.target.result);
+                        this.config = importedConfig;
+                        this.populateForm();
+                        this.saveToLocalStorage();
+                        this.showNotification('Configuration imported successfully', 'success');
+                    } catch (error) {
+                        this.showNotification('Invalid configuration file', 'error');
+                    }
+                };
+                reader.readAsText(file);
+            }
+        };
+
+        // Initialize when DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            configManager.init();
+            
+            // Add CSS animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes slideOut {
+                    from { transform: translateX(0); opacity: 1; }
+                    to { transform: translateX(100%); opacity: 0; }
+                }
+                .save-status {
+                    display: flex;
+                    align-items: center;
+                    gap: 10px;
+                    margin-top: 10px;
+                    font-size: 13px;
+                    opacity: 0;
+                    transition: opacity 0.3s ease;
+                }
+                .save-status.show {
+                    opacity: 1;
+                }
+                .save-status.success {
+                    color: #28a745;
+                }
+                .save-status.error {
+                    color: #dc3545;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+
+        // Global functions for button clicks
+        function saveConfiguration() {
+            configManager.saveConfiguration();
+        }
+
+        function resetToDefaults() {
+            configManager.resetToDefaults();
+        }
+    </script>
+</body>
+</html>

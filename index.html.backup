@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERRABIA - Marché agricole multi-vendeurs</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header avec Navigation -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <h1 class="logo">TERRABIA</h1>
+                    <p class="tagline">L'économie agricole, réinventée</p>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="#" class="nav-link active">Accueil</a>
+                    <a href="#features" class="nav-link">Fonctionnalités</a>
+                    <a href="#how-it-works" class="nav-link">Comment ça marche</a>
+                    <a href="#about" class="nav-link">À propos</a>
+                    <a href="login.html" class="btn btn-outline">Connexion</a>
+                    <a href="register.html" class="btn btn-primary">Inscription</a>
+                </div>
+                
+                <button class="nav-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h2 class="hero-title">Welcome to <span class="highlight">TERRABIA</span></h2>
+                    <h1 class="hero-main">Multi-vendor agricultural marketplace.</h1>
+                    <p class="hero-subtitle">Shop from multiple farmers, pay once, receive everything together.</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="register.html" class="btn btn-primary btn-large">
+                            <i class="fas fa-play-circle"></i> Get Started
+                        </a>
+                        <a href="login.html" class="btn btn-secondary btn-large">
+                            <i class="fas fa-sign-in-alt"></i> Sign in
+                        </a>
+                    </div>
+                    
+                    <a href="#learn-more" class="learn-more-link">
+                        <i class="fas fa-chevron-down"></i> Learn more about TERRABIA
+                    </a>
+                </div>
+                
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Marché agricole">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comment TERRABIA transforme l'agriculture</h2>
+                <p>Une plateforme complète pour tous les acteurs de la chaîne agricole</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-tractor"></i>
+                    </div>
+                    <h3>Pour les Agriculteurs</h3>
+                    <p>Vendez vos produits directement aux acheteurs, gérez vos stocks et fixez vos prix en temps réel.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shopping-basket"></i>
+                    </div>
+                    <h3>Pour les Acheteurs</h3>
+                    <p>Achetez auprès de multiple agriculteurs, payez une seule fois et recevez tout ensemble.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3>Pour les Livreurs</h3>
+                    <p>Optimisez vos trajets avec notre système intelligent de géolocalisation et augmentez vos gains.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it Works -->
+    <section class="how-it-works" id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <h2>Comment ça marche</h2>
+                <p>Quatre étapes simples pour rejoindre la révolution agricole</p>
+            </div>
+            
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Créez votre compte</h3>
+                    <p>Inscrivez-vous en tant qu'agriculteur, acheteur ou livreur</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Explorez la plateforme</h3>
+                    <p>Parcourez les produits ou publiez vos propres offres</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Effectuez des transactions</h3>
+                    <p>Commandez, vendez ou livrez avec des paiements sécurisés</p>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Suivez en temps réel</h3>
+                    <p>Surveillez vos ventes, achats ou livraisons</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Learn More Section -->
+    <section class="learn-more" id="learn-more">
+        <div class="container">
+            <div class="learn-more-content">
+                <div class="learn-more-text">
+                    <h2>Learn more about TERRABIA</h2>
+                    <p>TERRABIA est une plateforme innovante qui connecte directement les agriculteurs aux acheteurs, éliminant les intermédiaires et garantissant des prix équitables pour tous.</p>
+                    <p>Notre mission est de révolutionner l'économie agricole au Cameroun en créant un marché transparent et efficace.</p>
+                    <a href="register.html" class="btn btn-primary btn-large">
+                        Rejoignez la révolution <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="learn-more-image">
+                    <img src="https://images.unsplash.com/photo-1559131397-f94da358b057?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1169&q=80" alt="Produits agricoles">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <h3 class="footer-logo">TERRABIA</h3>
+                    <p>Multi-vendor agricultural marketplace</p>
+                    <p>L'économie agricole, réinventée</p>
+                </div>
+                
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Navigation</h4>
+                        <a href="index.html">Accueil</a>
+                        <a href="#features">Fonctionnalités</a>
+                        <a href="#how-it-works">Comment ça marche</a>
+                        <a href="#about">À propos</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Comptes</h4>
+                        <a href="login.html">Connexion</a>
+                        <a href="register.html">Inscription</a>
+                        <a href="farmer-dashboard.html">Agriculteur</a>
+                        <a href="buyer-dashboard.html">Acheteur</a>
+                    </div>
+                    
+                    <div class="footer-column">
+                        <h4>Contact</h4>
+                        <a href="mailto:contact@terrabia.cm">contact@terrabia.cm</a>
+                        <a href="tel:+237699999999">+237 699 999 999</a>
+                        <p>Yaoundé, Cameroun</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 TERRABIA. Projet Master 1 INF4077. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

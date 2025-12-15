@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte Agriculteur - TERRABIA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Styles spécifiques à la page d'inscription agriculteur */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 50px;
+            width: 100%;
+            max-width: 700px;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #27AE60;
+            padding-bottom: 20px;
+            position: relative;
+        }
+        
+        .auth-header::before {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 25%;
+            right: 25%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #27AE60, transparent);
+        }
+        
+        .auth-logo {
+            font-size: 2.5rem;
+            color: #27AE60;
+            margin-bottom: 10px;
+        }
+        
+        .auth-title {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .auth-subtitle {
+            color: var(--gray-dark);
+            font-size: 1.1rem;
+        }
+        
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(39, 174, 96, 0.1);
+            color: #27AE60;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .farmer-icon {
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-label span {
+            color: #EB5757;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--gray-medium);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: #27AE60;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+        }
+        
+        .form-control.error {
+            border-color: #EB5757;
+        }
+        
+        .form-hint {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: var(--gray-dark);
+        }
+        
+        .form-hint i {
+            color: #27AE60;
+            margin-right: 5px;
+        }
+        
+        .farm-details {
+            background: #F8F9FA;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            border-left: 4px solid #27AE60;
+        }
+        
+        .farm-details h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        .select-wrapper {
+            position: relative;
+        }
+        
+        .select-wrapper select {
+            appearance: none;
+            padding-right: 40px;
+        }
+        
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-medium);
+            pointer-events: none;
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray-medium);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .password-strength {
+            margin-top: 10px;
+            height: 5px;
+            background: var(--gray-medium);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 5px;
+        }
+        
+        .strength-weak {
+            background: #EB5757;
+            width: 25%;
+        }
+        
+        .strength-medium {
+            background: #F2994A;
+            width: 50%;
+        }
+        
+        .strength-good {
+            background: #F2C94C;
+            width: 75%;
+        }
+        
+        .strength-strong {
+            background: #27AE60;
+            width: 100%;
+        }
+        
+        .strength-label {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            text-align: right;
+        }
+        
+        .terms-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: #F8F9FA;
+            border-radius: var(--border-radius);
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .terms-checkbox input {
+            margin-top: 5px;
+        }
+        
+        .terms-checkbox label {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+        
+        .terms-checkbox a {
+            color: #27AE60;
+            font-weight: 500;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            color: var(--gray-medium);
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gray-medium);
+        }
+        
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray-dark);
+        }
+        
+        .login-link a {
+            color: #27AE60;
+            font-weight: 600;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-dark);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        
+        .back-link:hover {
+            color: #27AE60;
+            transform: translateX(-5px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .auth-card {
+                padding: 30px 20px;
+            }
+            
+            .auth-title {
+                font-size: 1.7rem;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 100px 15px 40px;
+            }
+            
+            .auth-title {
+                font-size: 1.5rem;
+            }
+            
+            .farm-details {
+                padding: 15px;
+            }
+        }
+        
+        /* Animation de chargement */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(39, 174, 96, 0.3);
+            border-radius: 50%;
+            border-top-color: #27AE60;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Style pour les boutons d'upload */
+        .upload-area {
+            border: 2px dashed var(--gray-medium);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #F8F9FA;
+        }
+        
+        .upload-area:hover {
+            border-color: #27AE60;
+            background: rgba(39, 174, 96, 0.05);
+        }
+        
+        .upload-area i {
+            font-size: 2rem;
+            color: var(--gray-medium);
+            margin-bottom: 15px;
+        }
+        
+        .upload-area p {
+            margin: 0;
+            color: var(--gray-dark);
+        }
+        
+        .upload-area small {
+            display: block;
+            margin-top: 10px;
+            color: var(--gray-medium);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html" class="logo">TERRABIA</a>
+                    <p class="tagline">L'économie agricole, réinventée</p>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                    <a href="roles.html" class="nav-link">Rôles</a>
+                    <a href="login.html?role=farmer" class="btn btn-outline">Connexion</a>
+                </div>
+                
+                <button class="nav-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Inscription Form -->
+    <section class="auth-container">
+        <div class="auth-card">
+            <a href="roles.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Retour aux rôles
+            </a>
+            
+            <div class="auth-header">
+                <h1 class="auth-logo">TERRABIA</h1>
+                <h2 class="auth-title">Create Farmer Account</h2>
+                <p class="auth-subtitle">Fill in your details to continue</p>
+                <div class="role-badge">
+                    <i class="fas fa-tractor farmer-icon"></i>
+                    <span>Agriculteur / Producteur</span>
+                </div>
+            </div>
+            
+            <form id="farmerRegisterForm">
+                <!-- Informations de la ferme -->
+                <div class="farm-details">
+                    <h3><i class="fas fa-tractor"></i> Informations de la Ferme</h3>
+                    
+                    <div class="form-group">
+                        <label for="farmName" class="form-label">
+                            Farm Name
+                        </label>
+                        <input type="text" id="farmName" class="form-control" placeholder="e.g. Green Valley Farm">
+                        <span class="form-hint"><i class="fas fa-info-circle"></i> Nom officiel de votre exploitation agricole</span>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactName" class="form-label">
+                                Contact Person Name <span>*</span>
+                            </label>
+                            <input type="text" id="contactName" class="form-control" placeholder="John Doe" required>
+                            <span class="form-hint">Personne de contact principale</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="farmerEmail" class="form-label">
+                                Email Address <span>*</span>
+                            </label>
+                            <input type="email" id="farmerEmail" class="form-control" placeholder="your.email@example.com" required>
+                            <span class="form-hint">Email professionnel de préférence</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="farmerPhone" class="form-label">
+                                Phone Number <span>*</span>
+                            </label>
+                            <input type="tel" id="farmerPhone" class="form-control" placeholder="+237 6 12 34 56 78" required>
+                            <span class="form-hint">Format: +237 6 XX XX XX XX</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="farmAddress" class="form-label">
+                                Farm Address
+                            </label>
+                            <input type="text" id="farmAddress" class="form-control" placeholder="e.g. Donald, Bomberi">
+                            <span class="form-hint">Localisation de votre ferme/exploitation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Informations supplémentaires -->
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="farmType" class="form-label">
+                            Type d'exploitation
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="farmType" class="form-control">
+                                <option value="">Sélectionnez...</option>
+                                <option value="vegetables">Maraîchage (Légumes)</option>
+                                <option value="fruits">Arboriculture (Fruits)</option>
+                                <option value="cereals">Céréales</option>
+                                <option value="livestock">Élevage</option>
+                                <option value="mixed">Polyculture</option>
+                                <option value="other">Autre</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="farmSize" class="form-label">
+                            Superficie (hectares)
+                        </label>
+                        <input type="number" id="farmSize" class="form-control" placeholder="ex: 5" min="0" step="0.1">
+                    </div>
+                </div>
+                
+                <!-- Mots de passe -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="farmerPassword" class="form-label">
+                            Password <span>*</span>
+                        </label>
+                        <div class="password-container">
+                            <input type="password" id="farmerPassword" class="form-control" placeholder="Create a strong password" required>
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="passwordStrength"></div>
+                        </div>
+                        <div class="strength-label" id="strengthLabel">Faible</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmFarmerPassword" class="form-label">
+                            Confirm Password <span>*</span>
+                        </label>
+                        <div class="password-container">
+                            <input type="password" id="confirmFarmerPassword" class="form-control" placeholder="Re-enter your password" required>
+                            <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="form-hint" id="passwordMatch"></span>
+                    </div>
+                </div>
+                
+                <!-- Upload de documents (optionnel) -->
+                <div class="form-group">
+                    <label class="form-label">Documents (Optionnel)</label>
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Cliquez pour télécharger des documents</p>
+                        <small>Certifications, photos de la ferme, etc. (Max 5MB par fichier)</small>
+                    </div>
+                    <input type="file" id="farmDocuments" multiple style="display: none;" accept=".jpg,.jpeg,.png,.pdf">
+                    <div id="fileList" class="form-hint"></div>
+                </div>
+                
+                <div class="divider">
+                    <span></span>
+                </div>
+                
+                <!-- Conditions et newsletter -->
+                <div class="terms-container">
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">
+                            J'accepte les <a href="#">Conditions d'utilisation</a> et la 
+                            <a href="#">Politique de confidentialité</a> de TERRABIA. Je certifie que les informations fournies sont exactes.
+                        </label>
+                    </div>
+                    
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="newsletter">
+                        <label for="newsletter">
+                            Je souhaite recevoir des conseils agricoles, des alertes marché et des nouvelles par email.
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Bouton de soumission -->
+                <button type="submit" class="btn btn-primary btn-large" style="width: 100%; background: linear-gradient(135deg, #27AE60 0%, #219653 100%); border: none;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                
+                <!-- Indicateur de chargement -->
+                <div class="loading" id="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Création du compte agriculteur en cours...</p>
+                </div>
+                
+                <!-- Lien vers connexion -->
+                <div class="login-link">
+                    Already have an account? 
+                    <a href="login.html?role=farmer">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Inclure le script d'authentification -->
+    <script src="js/auth.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Récupérer le rôle depuis l'URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const role = urlParams.get('role') || 'farmer';
+            
+            // S'assurer que le rôle est bien "farmer"
+            if (role !== 'farmer') {
+                // Rediriger vers la page roles.html si le rôle n'est pas farmer
+                window.location.href = 'roles.html?role=farmer&action=register';
+            }
+            
+            // Gestion de l'affichage/masquage des mots de passe
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('farmerPassword');
+            const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+            const confirmPasswordInput = document.getElementById('confirmFarmerPassword');
+            
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            toggleConfirmPassword.addEventListener('click', function() {
+                const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                confirmPasswordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            // Vérification de la force du mot de passe
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                const strengthBar = document.getElementById('passwordStrength');
+                const strengthLabel = document.getElementById('strengthLabel');
+                
+                // Réinitialiser
+                strengthBar.className = 'password-strength-bar';
+                
+                if (password.length === 0) {
+                    strengthBar.style.width = '0%';
+                    strengthLabel.textContent = '';
+                    return;
+                }
+                
+                let strength = 0;
+                
+                // Longueur minimale
+                if (password.length >= 8) strength += 1;
+                if (password.length >= 12) strength += 1;
+                
+                // Complexité
+                if (/[A-Z]/.test(password)) strength += 1;
+                if (/[a-z]/.test(password)) strength += 1;
+                if (/[0-9]/.test(password)) strength += 1;
+                if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+                
+                // Appliquer les classes selon la force
+                if (strength <= 2) {
+                    strengthBar.className = 'password-strength-bar strength-weak';
+                    strengthLabel.textContent = 'Faible';
+                    strengthLabel.style.color = '#EB5757';
+                } else if (strength <= 4) {
+                    strengthBar.className = 'password-strength-bar strength-medium';
+                    strengthLabel.textContent = 'Moyen';
+                    strengthLabel.style.color = '#F2994A';
+                } else if (strength <= 5) {
+                    strengthBar.className = 'password-strength-bar strength-good';
+                    strengthLabel.textContent = 'Bon';
+                    strengthLabel.style.color = '#F2C94C';
+                } else {
+                    strengthBar.className = 'password-strength-bar strength-strong';
+                    strengthLabel.textContent = 'Fort';
+                    strengthLabel.style.color = '#27AE60';
+                }
+                
+                // Vérifier la correspondance des mots de passe
+                checkPasswordMatch();
+            });
+            
+            // Vérification de la correspondance des mots de passe
+            confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+            
+            function checkPasswordMatch() {
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+                const matchSpan = document.getElementById('passwordMatch');
+                
+                if (confirmPassword.length === 0) {
+                    matchSpan.textContent = '';
+                    confirmPasswordInput.classList.remove('error');
+                    return;
+                }
+                
+                if (password === confirmPassword) {
+                    matchSpan.textContent = '✓ Les mots de passe correspondent';
+                    matchSpan.style.color = '#27AE60';
+                    confirmPasswordInput.classList.remove('error');
+                } else {
+                    matchSpan.textContent = '✗ Les mots de passe ne correspondent pas';
+                    matchSpan.style.color = '#EB5757';
+                    confirmPasswordInput.classList.add('error');
+                }
+            }
+            
+            // Validation du numéro de téléphone
+            const phoneInput = document.getElementById('farmerPhone');
+            phoneInput.addEventListener('blur', function() {
+                const phone = this.value.replace(/\s+/g, '');
+                const cameroonRegex = /^\+237[679]\d{8}$/;
+                
+                if (phone && !cameroonRegex.test(phone)) {
+                    this.classList.add('error');
+                    this.nextElementSibling.textContent = 'Format invalide. Exemple: +237 6XX XX XX XX';
+                    this.nextElementSibling.style.color = '#EB5757';
+                } else {
+                    this.classList.remove('error');
+                    this.nextElementSibling.textContent = 'Format: +237 6 XX XX XX XX';
+                    this.nextElementSibling.style.color = 'var(--gray-dark)';
+                }
+            });
+            
+            // Gestion de l'upload de fichiers
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('farmDocuments');
+            const fileList = document.getElementById('fileList');
+            
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function() {
+                const files = Array.from(this.files);
+                fileList.innerHTML = '';
+                
+                files.forEach((file, index) => {
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert(`Le fichier "${file.name}" dépasse la taille maximale de 5MB`);
+                        return;
+                    }
+                    
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.innerHTML = `
+                        <i class="fas fa-file"></i> ${file.name} (${(file.size / 1024 / 1024).toFixed(2)}MB)
+                        <button type="button" class="remove-file" data-index="${index}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    fileList.appendChild(fileItem);
+                });
+                
+                // Ajouter des gestionnaires d'événements pour les boutons de suppression
+                document.querySelectorAll('.remove-file').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.dataset.index);
+                        const dt = new DataTransfer();
+                        const files = Array.from(fileInput.files);
+                        
+                        files.splice(index, 1);
+                        files.forEach(file => dt.items.add(file));
+                        
+                        fileInput.files = dt.files;
+                        this.parentElement.remove();
+                    });
+                });
+            });
+            
+            // Soumission du formulaire
+            const form = document.getElementById('farmerRegisterForm');
+            const loading = document.getElementById('loading');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validation basique
+                const contactName = document.getElementById('contactName').value.trim();
+                const email = document.getElementById('farmerEmail').value.trim();
+                const phone = document.getElementById('farmerPhone').value.trim();
+                const password = document.getElementById('farmerPassword').value;
+                const confirmPassword = document.getElementById('confirmFarmerPassword').value;
+                const terms = document.getElementById('terms').checked;
+                
+                // Vérifications
+                if (!contactName) {
+                    alert('Veuillez entrer le nom de la personne de contact');
+                    return;
+                }
+                
+                if (!email || !email.includes('@')) {
+                    alert('Veuillez entrer une adresse email valide');
+                    return;
+                }
+                
+                if (!phone) {
+                    alert('Veuillez entrer votre numéro de téléphone');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    alert('Le mot de passe doit contenir au moins 8 caractères');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    alert('Les mots de passe ne correspondent pas');
+                    return;
+                }
+                
+                if (!terms) {
+                    alert('Veuillez accepter les conditions d\'utilisation');
+                    return;
+                }
+                
+                // Afficher le chargement
+                loading.style.display = 'block';
+                
+                // Préparer les données du fermier
+                const farmerData = {
+                    id: Date.now(),
+                    role: 'farmer',
+                    farmName: document.getElementById('farmName').value.trim(),
+                    contactName: contactName,
+                    email: email,
+                    phone: phone,
+                    farmAddress: document.getElementById('farmAddress').value.trim(),
+                    farmType: document.getElementById('farmType').value,
+                    farmSize: parseFloat(document.getElementById('farmSize').value) || 0,
+                    password: password,
+                    createdAt: new Date().toISOString(),
+                    status: 'active',
+                    products: [],
+                    newsletter: document.getElementById('newsletter').checked
+                };
+                
+                // Utiliser la fonction registerUser si elle existe
+                if (typeof registerUser === 'function') {
+                    registerUser('farmer', farmerData);
+                } else {
+                    // Fallback: stocker dans localStorage directement
+                    const users = JSON.parse(localStorage.getItem('terrabiaUsers')) || [];
+                    users.push(farmerData);
+                    localStorage.setItem('terrabiaUsers', JSON.stringify(users));
+                    
+                    // Stocker l'utilisateur actuel
+                    localStorage.setItem('currentUser', JSON.stringify(farmerData));
+                    localStorage.setItem('justRegistered', 'true');
+                    localStorage.setItem('registeredRole', 'farmer');
+                    
+                    // Message de succès
+                    setTimeout(function() {
+                        loading.style.display = 'none';
+                        alert('Compte agriculteur créé avec succès !\n\nBienvenue sur TERRABIA !\nVous pouvez maintenant commencer à publier vos produits.');
+                        
+                        // Redirection vers le tableau de bord agriculteur
+                        window.location.href = 'farmer-dashboard.html';
+                    }, 1500);
+                }
+            });
+            
+            // Pré-remplir avec des données de test en développement
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                document.getElementById('farmName').value = 'Green Valley Farm';
+                document.getElementById('contactName').value = 'John Doe';
+                document.getElementById('farmerEmail').value = 'farmer@example.com';
+                document.getElementById('farmerPhone').value = '+237 6 12 34 56 78';
+                document.getElementById('farmAddress').value = 'Donald, Bomberi';
+                document.getElementById('farmType').value = 'vegetables';
+                document.getElementById('farmSize').value = '5';
+                document.getElementById('farmerPassword').value = 'Farmer123!';
+                document.getElementById('confirmFarmerPassword').value = 'Farmer123!';
+                document.getElementById('terms').checked = true;
+                document.getElementById('newsletter').checked = true;
+                
+                // Déclencher les événements pour mettre à jour l'UI
+                passwordInput.dispatchEvent(new Event('input'));
+                confirmPasswordInput.dispatchEvent(new Event('input'));
+            }
+        });
+        
+        // Fonction pour charger dynamiquement le script d'authentification si besoin
+        function loadAuthScript() {
+            if (typeof registerUser === 'undefined') {
+                const script = document.createElement('script');
+                script.src = 'js/auth.js';
+                script.onload = function() {
+                    console.log('Auth script loaded');
+                };
+                script.onerror = function() {
+                    console.log('Failed to load auth script, using localStorage fallback');
+                };
+                document.head.appendChild(script);
+            }
+        }
+        
+        // Charger le script d'authentification au démarrage
+        loadAuthScript();
+    </script>
+</body>
+</html>

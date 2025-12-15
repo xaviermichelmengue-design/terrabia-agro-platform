@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraBia - Add Delivery Agency</title>
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Agency Form Specific Styles */
+        .agency-form-container {
+            background: var(--admin-card-bg);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--admin-shadow);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .form-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--admin-primary);
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--admin-border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .form-title i {
+            color: var(--admin-secondary);
+        }
+
+        .form-section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--admin-text);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--admin-border);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header i {
+            color: var(--admin-primary);
+            width: 20px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--admin-text);
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+
+        .form-label i {
+            color: var(--admin-danger);
+            margin-right: 5px;
+            font-size: 10px;
+        }
+
+        .required::after {
+            content: ' *';
+            color: var(--admin-danger);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--admin-border);
+            border-radius: 8px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--admin-primary);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--admin-danger);
+            background: rgba(211, 47, 47, 0.02);
+        }
+
+        .form-input.success {
+            border-color: var(--admin-success);
+            background: rgba(46, 125, 50, 0.02);
+        }
+
+        .form-help {
+            font-size: 13px;
+            color: var(--admin-text-light);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-help i {
+            color: var(--admin-primary);
+            font-size: 12px;
+        }
+
+        .phone-input-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .country-code {
+            width: 120px;
+            padding: 14px 16px;
+            border: 2px solid var(--admin-border);
+            border-radius: 8px;
+            background: #f8f9fa;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .phone-number {
+            flex: 1;
+        }
+
+        .coverage-area {
+            height: 100px;
+            resize: vertical;
+        }
+
+        .license-prefix {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .license-prefix span {
+            background: #f8f9fa;
+            padding: 14px 16px;
+            border: 2px solid var(--admin-border);
+            border-radius: 8px;
+            font-weight: 500;
+            color: var(--admin-text);
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid var(--admin-border);
+        }
+
+        .form-note {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 30px 0;
+            border-left: 4px solid var(--admin-primary);
+        }
+
+        .form-note p {
+            color: var(--admin-text);
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .form-note i {
+            color: var(--admin-primary);
+            margin-right: 10px;
+        }
+
+        .btn-cancel {
+            background: #f5f5f5;
+            color: var(--admin-text);
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .btn-cancel:hover {
+            background: #e0e0e0;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--admin-primary) 0%, var(--admin-primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 15px;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.2);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-submit i.fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .validation-error {
+            color: var(--admin-danger);
+            font-size: 13px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .validation-error i {
+            font-size: 12px;
+        }
+
+        .preview-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border: 1px dashed var(--admin-border);
+        }
+
+        .preview-title {
+            font-weight: 600;
+            color: var(--admin-text);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .preview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .preview-item {
+            padding: 10px;
+            background: white;
+            border-radius: 6px;
+        }
+
+        .preview-label {
+            font-size: 12px;
+            color: var(--admin-text-light);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .preview-value {
+            font-weight: 500;
+            color: var(--admin-text);
+            margin-top: 5px;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .success-message i {
+            font-size: 60px;
+            color: var(--admin-success);
+            margin-bottom: 20px;
+        }
+
+        .success-message h3 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--admin-success);
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: var(--admin-text);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .success-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* Country Select Styling */
+        .country-select {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--admin-border);
+            border-radius: 8px;
+            font-size: 15px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .country-select:focus {
+            outline: none;
+            border-color: var(--admin-primary);
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .agency-form-container {
+                padding: 25px;
+            }
+            
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .phone-input-container {
+                flex-direction: column;
+            }
+            
+            .country-code {
+                width: 100%;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn-cancel, .btn-submit {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .agency-form-container {
+                padding: 20px;
+            }
+            
+            .form-title {
+                font-size: 20px;
+            }
+            
+            .license-prefix {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .success-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-header">
+                <div class="admin-logo">
+                    <i class="fas fa-leaf"></i>
+                    <h2>TerraBia</h2>
+                </div>
+                <div class="admin-subtitle">Administration</div>
+                
+                <div class="admin-user-info">
+                    <div class="admin-user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="admin-user-details">
+                        <h3>Admin User</h3>
+                        <p>System Administrator</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="admin-sidebar-menu">
+                <ul>
+                    <li>
+                        <a href="admin-dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-users.html">
+                            <i class="fas fa-users"></i>
+                            <span>User Management</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="admin-notifications.html">
+                            <i class="fas fa-bell"></i>
+                            <span>Notifications</span>
+                            <span class="notification-badge">3</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="admin-add-agency.html">
+                            <i class="fas fa-truck"></i>
+                            <span>Add Agency</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Analytics</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="admin-sidebar-footer">
+                <a href="index.html" class="admin-logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main-content">
+            <!-- Header -->
+            <div class="admin-header">
+                <div class="admin-header-left">
+                    <h1>Add Delivery Agency</h1>
+                    <p>Register a new delivery agency to the platform</p>
+                </div>
+                <div class="admin-header-right">
+                    <a href="admin-users.html" class="btn-cancel" style="text-decoration: none;">
+                        <i class="fas fa-arrow-left"></i> Back to Agencies
+                    </a>
+                </div>
+            </div>
+
+            <!-- Agency Form -->
+            <div class="agency-form-container">
+                <!-- Success Message (Initially Hidden) -->
+                <div class="success-message" id="successMessage">
+                    <i class="fas fa-check-circle"></i>
+                    <h3>Agency Added Successfully!</h3>
+                    <p>
+                        Delivery agency has been registered successfully.<br>
+                        Login credentials have been sent to the agency's email address.
+                    </p>
+                    <div class="success-actions">
+                        <button class="btn-submit" onclick="addAnotherAgency()" style="background: var(--admin-success);">
+                            <i class="fas fa-plus"></i> Add Another Agency
+                        </button>
+                        <button class="btn-cancel" onclick="viewAgencies()">
+                            <i class="fas fa-users"></i> View All Agencies
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Form (Initially Visible) -->
+                <div id="agencyForm">
+                    <h2 class="form-title">
+                        <i class="fas fa-truck"></i> Agency Registration Form
+                    </h2>
+
+                    <!-- Agency Information Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <i class="fas fa-building"></i>
+                            <span>Agency Information</span>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label required">
+                                    <i class="fas fa-asterisk"></i>
+                                    Agency Name
+                                </label>
+                                <input type="text" 
+                                       class="form-input" 
+                                       id="agencyName" 
+                                       placeholder="Enter agency name"
+                                       value="Express Delivery CIV">
+                                <div class="form-help">
+                                    <i class="fas fa-info-circle"></i>
+                                    Official business name of the delivery agency
+                                </div>
+                                <div class="validation-error" id="agencyNameError">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>Please enter a valid agency name</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">
+                                    <i class="fas fa-asterisk"></i>
+                                    Business Type
+                                </label>
+                                <select class="form-input" id="businessType">
+                                    <option value="">Select business type</option>
+                                    <option value="logistics" selected>Logistics Company</option>
+                                    <option value="courier">Courier Service</option>
+                                    <option value="transport">Transport Company</option>
+                                    <option value="express">Express Delivery</option>
+                                    <option value="freight">Freight Services</option>
+                                </select>
+                                <div class="validation-error" id="businessTypeError">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>Please select a business type</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Information Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <i class="fas fa-address-card"></i>
+                            <span>Contact Information</span>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label required">
+                                    <i class="fas fa-asterisk"></i>
+                                    Email Address
+                                </label>
+                                <input type="email" 
+                                       class="form-input" 
+                                       id="email" 
+                                       placeholder="agency@email.com"
+                                       value="express.delivery@email.com">
+                                <div class="form-help">
+                                    <i class="fas fa-envelope"></i>
+                                    Login credentials will be sent to this email
+                                </div>
+                                <div class="validation-error" id="emailError">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>Please enter a valid email address</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">
+                                    <i class="fas fa-asterisk"></i>
+                                    Phone Number
+                                </label>
+                                <div class="phone-input-container">
+                                    <div class="country-code">
+                                        <i class="fas fa-flag"></i>
+                                        +237
+                                    </div>
+                                    <input type="tel" 
+                                           class="form-input phone-number" 
+                                           id="phone" 
+                                           placeholder="2 20 12 34 56"
+                                           value="2 20 15 24 56">
+                                </div>
+                                <div class="validation-error" id="phoneError">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>Please enter a valid phone number</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-globe"></i>
+                                    Website (Optional)
+                                </label>
+                                <input type="url" 
+                                       class="form-input" 
+                                       id="website" 
+                                       placeholder="https://www.agency.com">
+                                <div class="form-help">
+                                    <i class="fas fa-info-circle"></i>
+                                    Agency's official website if available
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    Address (Optional)
+                                </label>
+                                <input type="text" 
+                                       class="form-input" 
+                                       id="address" 
+                                       placeholder="Headquarters address">
+                                <div class="form-help">
+                                    <i class="fas fa-info-circle"></i>
+                                    Physical address of the agency
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Service Details Section -->
+                    <div class="form-section">
+                        <div class="section-header">
+                            <i class="fas fa-map-marked-alt"></i>
+                            <span>Service Details</span>
+                        </div>
+                        
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label required">
+                                    <i class="fas fa-asterisk"></i>
+                                    Coverage Area
+                                </label>
+                                <textarea class="form-input coverage-area" 
+                                          id="coverageArea" 
+                                          placeholder="List cities or regions covered">Greater Douala & Yaoundé</textarea>
+                                <div class="form-help">
+                                    <i class="fas fa-info-circle"></i>
+                                    Separate multiple areas with commas or new lines
+                                </div>
+                                <div class="validation-error" id="coverageError">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>Please specify coverage area</span>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label required">
+                                    <i class="fas fa-asterisk"></i>
+                                    License Number
+                                </label>
+                                <div class="license-prefix">
+                                    <span>LIC-CM-2025-</span>
+                                    <input type="text" 
+                                           class="form-input" 
+                                           id="licenseNumber" 
+                                           placeholder="XXXXX"
+                                           style="flex: 1;"
+                                           value="004254">
+                                </div>
+                                <div class="form-help">
+                                    <i class="fas fa-file-contract"></i>
+                                    Official business license number
+                                </div>
+                                <div class="validation-error" id="licenseError">
+                                    <i class="fas fa-exclamation-circle"></i>
+                                    <span>Please enter a valid license number</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-tags"></i>
+                                    Service Types
+                                </label>
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px;">
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" name="serviceTypes" value="standard" checked>
+                                        <span>Standard Delivery</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" name="serviceTypes" value="express" checked>
+                                        <span>Express Delivery</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" name="serviceTypes" value="same-day">
+                                        <span>Same Day Delivery</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                                        <input type="checkbox" name="serviceTypes" value="refrigerated">
+                                        <span>Refrigerated Transport</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label class="form-label">
+                                    <i class="fas fa-users"></i>
+                                    Estimated Fleet Size
+                                </label>
+                                <select class="form-input" id="fleetSize">
+                                    <option value="">Select fleet size</option>
+                                    <option value="1-5">1-5 vehicles</option>
+                                    <option value="6-20" selected>6-20 vehicles</option>
+                                    <option value="21-50">21-50 vehicles</option>
+                                    <option value="51-100">51-100 vehicles</option>
+                                    <option value="100+">100+ vehicles</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Preview Section -->
+                    <div class="preview-section">
+                        <div class="preview-title">
+                            <i class="fas fa-eye"></i>
+                            <span>Registration Preview</span>
+                        </div>
+                        <div class="preview-grid">
+                            <div class="preview-item">
+                                <div class="preview-label">Agency Name</div>
+                                <div class="preview-value" id="previewName">Express Delivery CIV</div>
+                            </div>
+                            <div class="preview-item">
+                                <div class="preview-label">Email</div>
+                                <div class="preview-value" id="previewEmail">express.delivery@email.com</div>
+                            </div>
+                            <div class="preview-item">
+                                <div class="preview-label">Phone</div>
+                                <div class="preview-value" id="previewPhone">+237 2 20 15 24 56</div>
+                            </div>
+                            <div class="preview-item">
+                                <div class="preview-label">Coverage</div>
+                                <div class="preview-value" id="previewCoverage">Greater Douala & Yaoundé</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- System Note -->
+                    <div class="form-note">
+                        <p>
+                            <i class="fas fa-key"></i>
+                            <strong>Automatic Password Generation:</strong> A secure password will be automatically generated and sent to the agency's email along with login credentials.
+                        </p>
+                        <p>
+                            <i class="fas fa-bell"></i>
+                            The agency will receive an email with login instructions and will need to complete their profile setup upon first login.
+                        </p>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="button" class="btn-cancel" onclick="cancelForm()">
+                            <i class="fas fa-times"></i> Cancel
+                        </button>
+                        <button type="button" class="btn-submit" id="submitBtn" onclick="submitAgencyForm()">
+                            <i class="fas fa-plus"></i> Add Agency & Send Credentials
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Form elements
+        const agencyForm = document.getElementById('agencyForm');
+        const successMessage = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // Preview elements
+        const previewElements = {
+            name: document.getElementById('previewName'),
+            email: document.getElementById('previewEmail'),
+            phone: document.getElementById('previewPhone'),
+            coverage: document.getElementById('previewCoverage')
+        };
+
+        // Form fields with validation
+        const formFields = {
+            agencyName: {
+                element: document.getElementById('agencyName'),
+                error: document.getElementById('agencyNameError'),
+                validate: (value) => value.trim().length >= 2
+            },
+            email: {
+                element: document.getElementById('email'),
+                error: document.getElementById('emailError'),
+                validate: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+            },
+            phone: {
+                element: document.getElementById('phone'),
+                error: document.getElementById('phoneError'),
+                validate: (value) => /^[\d\s]{8,}$/.test(value.replace(/\s/g, ''))
+            },
+            coverageArea: {
+                element: document.getElementById('coverageArea'),
+                error: document.getElementById('coverageError'),
+                validate: (value) => value.trim().length >= 3
+            },
+            licenseNumber: {
+                element: document.getElementById('licenseNumber'),
+                error: document.getElementById('licenseError'),
+                validate: (value) => /^\d{5,}$/.test(value)
+            },
+            businessType: {
+                element: document.getElementById('businessType'),
+                error: document.getElementById('businessTypeError'),
+                validate: (value) => value !== ''
+            }
+        };
+
+        // Initialize form
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up real-time validation
+            Object.keys(formFields).forEach(field => {
+                const fieldConfig = formFields[field];
+                fieldConfig.element.addEventListener('input', function() {
+                    validateField(field);
+                    updatePreview();
+                });
+                
+                // Initial validation
+                validateField(field);
+            });
+            
+            // Initial preview update
+            updatePreview();
+            
+            // Set up country code selection
+            setupCountryCode();
+        });
+
+        // Field validation
+        function validateField(fieldName) {
+            const fieldConfig = formFields[fieldName];
+            const value = fieldConfig.element.value.trim();
+            const isValid = fieldConfig.validate(value);
+            
+            if (isValid) {
+                fieldConfig.element.classList.remove('error');
+                fieldConfig.element.classList.add('success');
+                fieldConfig.error.style.display = 'none';
+            } else {
+                fieldConfig.element.classList.remove('success');
+                fieldConfig.element.classList.add('error');
+                fieldConfig.error.style.display = 'flex';
+            }
+            
+            return isValid;
+        }
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            
+            Object.keys(formFields).forEach(field => {
+                if (!validateField(field)) {
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Update preview
+        function updatePreview() {
+            // Agency name
+            previewElements.name.textContent = formFields.agencyName.element.value || 'Not specified';
+            
+            // Email
+            previewElements.email.textContent = formFields.email.element.value || 'Not specified';
+            
+            // Phone
+            const phoneValue = formFields.phone.element.value;
+            previewElements.phone.textContent = phoneValue ? `+237 ${phoneValue}` : 'Not specified';
+            
+            // Coverage area
+            previewElements.coverage.textContent = formFields.coverageArea.element.value || 'Not specified';
+        }
+
+        // Generate password
+        function generatePassword() {
+            const length = 12;
+            const charset = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%^&*";
+            let password = "";
+            for (let i = 0; i < length; i++) {
+                password += charset.charAt(Math.floor(Math.random() * charset.length));
+            }
+            return password;
+        }
+
+        // Submit form
+        function submitAgencyForm() {
+            if (!validateForm()) {
+                showNotification('Please fix the errors in the form before submitting.', 'error');
+                return;
+            }
+            
+            // Disable submit button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            // Generate password
+            const password = generatePassword();
+            
+            // Collect form data
+            const formData = {
+                agencyName: formFields.agencyName.element.value,
+                businessType: formFields.businessType.element.value,
+                email: formFields.email.element.value,
+                phone: `+237 ${formFields.phone.element.value}`,
+                website: document.getElementById('website').value,
+                address: document.getElementById('address').value,
+                coverageArea: formFields.coverageArea.element.value,
+                licenseNumber: `LIC-CM-2025-${formFields.licenseNumber.element.value}`,
+                serviceTypes: Array.from(document.querySelectorAll('input[name="serviceTypes"]:checked'))
+                                 .map(cb => cb.value),
+                fleetSize: document.getElementById('fleetSize').value,
+                generatedPassword: password,
+                registrationDate: new Date().toISOString(),
+                status: 'pending'
+            };
+            
+            console.log('Form data submitted:', { ...formData, generatedPassword: '***HIDDEN***' });
+            
+            // Simulate API call
+            setTimeout(() => {
+                // Show success message
+                agencyForm.style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // Show notification with temporary password
+                showNotification(
+                    `Agency added successfully! Temporary password: ${password}`,
+                    'success'
+                );
+                
+                // Reset form button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-plus"></i> Add Agency & Send Credentials';
+                
+                // Log to console for debugging
+                console.log('Generated credentials:', {
+                    email: formData.email,
+                    password: password
+                });
+            }, 2000);
+        }
+
+        // Cancel form
+        function cancelForm() {
+            if (confirm('Are you sure you want to cancel? All unsaved changes will be lost.')) {
+                window.location.href = 'admin-users.html';
+            }
+        }
+
+        // Add another agency
+        function addAnotherAgency() {
+            // Reset form
+            Object.keys(formFields).forEach(field => {
+                formFields[field].element.value = '';
+                formFields[field].element.classList.remove('success', 'error');
+                formFields[field].error.style.display = 'none';
+            });
+            
+            // Reset optional fields
+            document.getElementById('website').value = '';
+            document.getElementById('address').value = '';
+            document.getElementById('fleetSize').value = '';
+            document.querySelectorAll('input[name="serviceTypes"]').forEach(cb => cb.checked = false);
+            
+            // Show form, hide success message
+            agencyForm.style.display = 'block';
+            successMessage.style.display = 'none';
+            
+            // Update preview
+            updatePreview();
+            
+            // Focus on first field
+            formFields.agencyName.element.focus();
+        }
+
+        // View agencies
+        function viewAgencies() {
+            window.location.href = 'admin-users.html';
+        }
+
+        // Setup country code selection
+        function setupCountryCode() {
+            // In a real app, this would be a dropdown with country codes
+            const countryCodes = [
+                { code: '+237', country: 'Cameroon', flag: '🇨🇲' },
+                { code: '+225', country: 'Côte d\'Ivoire', flag: '🇨🇮' },
+                { code: '+233', country: 'Ghana', flag: '🇬🇭' },
+                { code: '+234', country: 'Nigeria', flag: '🇳🇬' },
+                { code: '+221', country: 'Senegal', flag: '🇸🇳' }
+            ];
+            
+            // This is a simplified version. In a real app, you'd create a dropdown.
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            document.querySelectorAll('.custom-notification').forEach(n => n.remove());
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'custom-notification';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Style based on type
+            const styles = {
+                success: {
+                    background: '#d4edda',
+                    color: '#155724',
+                    border: '1px solid #c3e6cb'
+                },
+                error: {
+                    background: '#f8d7da',
+                    color: '#721c24',
+                    border: '1px solid #f5c6cb'
+                },
+                info: {
+                    background: '#d1ecf1',
+                    color: '#0c5460',
+                    border: '1px solid #bee5eb'
+                }
+            };
+            
+            Object.assign(notification.style, {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '15px 20px',
+                borderRadius: '8px',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                zIndex: '1000',
+                animation: 'slideIn 0.3s ease',
+                minWidth: '300px',
+                maxWidth: '400px',
+                ...styles[type]
+            });
+            
+            notification.querySelector('.notification-content').style.display = 'flex';
+            notification.querySelector('.notification-content').style.alignItems = 'center';
+            notification.querySelector('.notification-content').style.gap = '10px';
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            // Ctrl/Cmd + Enter to submit
+            if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                event.preventDefault();
+                if (!submitBtn.disabled) {
+                    submitAgencyForm();
+                }
+            }
+            
+            // Escape to cancel
+            if (event.key === 'Escape') {
+                cancelForm();
+            }
+        });
+
+        // Auto-save draft (simulated)
+        let autoSaveTimeout;
+        document.addEventListener('input', function() {
+            clearTimeout(autoSaveTimeout);
+            autoSaveTimeout = setTimeout(() => {
+                if (validateForm()) {
+                    console.log('Auto-saving draft...');
+                    // In a real app, save to localStorage or send to server
+                }
+            }, 2000);
+        });
+    </script>
+</body>
+</html>

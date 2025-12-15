@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TerraBia - Admin Registration</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        /* Admin Registration Specific Styles */
+        :root {
+            --primary: #1976d2;
+            --primary-dark: #1565c0;
+            --secondary: #26a69a;
+            --secondary-dark: #00796b;
+            --success: #2e7d32;
+            --warning: #f57c00;
+            --danger: #d32f2f;
+            --light: #f5f7fa;
+            --dark: #333333;
+            --gray: #666666;
+            --light-gray: #e0e0e0;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .auth-container {
+            width: 100%;
+            max-width: 1000px;
+            display: flex;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .auth-sidebar {
+            flex: 1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            padding: 60px 40px;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-sidebar::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .auth-sidebar::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -10%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .auth-logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-logo i {
+            font-size: 36px;
+        }
+
+        .auth-logo h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .auth-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .auth-content h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            line-height: 1.2;
+        }
+
+        .auth-content p {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .features-list {
+            list-style: none;
+            margin-top: 30px;
+        }
+
+        .features-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            font-size: 15px;
+        }
+
+        .features-list li i {
+            font-size: 18px;
+        }
+
+        .auth-main {
+            flex: 1.5;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .auth-header h1 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .auth-header p {
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .form-container {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 500;
+            color: var(--dark);
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+
+        .form-label i {
+            color: var(--primary);
+            margin-right: 8px;
+        }
+
+        .required::after {
+            content: ' *';
+            color: var(--danger);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 15px;
+            transition: all 0.3s ease;
+            background: #fafafa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(25, 118, 210, 0.1);
+        }
+
+        .form-input.error {
+            border-color: var(--danger);
+            background: rgba(211, 47, 47, 0.02);
+        }
+
+        .form-input.success {
+            border-color: var(--success);
+            background: rgba(46, 125, 50, 0.02);
+        }
+
+        .input-with-icon {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+            cursor: pointer;
+        }
+
+        .input-icon:hover {
+            color: var(--primary);
+        }
+
+        .form-help {
+            font-size: 13px;
+            color: var(--gray);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-help i {
+            color: var(--primary);
+            font-size: 12px;
+        }
+
+        .password-strength {
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 2px;
+        }
+
+        .strength-weak {
+            background: var(--danger);
+            width: 33%;
+        }
+
+        .strength-medium {
+            background: var(--warning);
+            width: 66%;
+        }
+
+        .strength-strong {
+            background: var(--success);
+            width: 100%;
+        }
+
+        .validation-error {
+            color: var(--danger);
+            font-size: 13px;
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            display: none;
+        }
+
+        .validation-error i {
+            font-size: 12px;
+        }
+
+        .validation-error.show {
+            display: flex;
+        }
+
+        .terms-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .terms-group input[type="checkbox"] {
+            margin-top: 4px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .terms-group label {
+            font-size: 14px;
+            color: var(--gray);
+            line-height: 1.5;
+            cursor: pointer;
+        }
+
+        .terms-group a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .terms-group a:hover {
+            text-decoration: underline;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(25, 118, 210, 0.2);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-submit i.fa-spinner {
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .auth-footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 25px;
+            border-top: 1px solid var(--light-gray);
+            color: var(--gray);
+            font-size: 14px;
+        }
+
+        .auth-footer a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .security-note {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 30px;
+            border-left: 4px solid var(--primary);
+        }
+
+        .security-note h4 {
+            color: var(--dark);
+            margin-bottom: 10px;
+            font-size: 15px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .security-note p {
+            color: var(--gray);
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .success-message {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .success-message i {
+            font-size: 60px;
+            color: var(--success);
+            margin-bottom: 20px;
+        }
+
+        .success-message h2 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--success);
+            margin-bottom: 15px;
+        }
+
+        .success-message p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .auth-container {
+                flex-direction: column;
+                max-width: 600px;
+            }
+            
+            .auth-sidebar {
+                padding: 40px 30px;
+            }
+            
+            .auth-main {
+                padding: 40px 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+            
+            .auth-container {
+                border-radius: 15px;
+            }
+            
+            .auth-sidebar {
+                padding: 30px 20px;
+            }
+            
+            .auth-main {
+                padding: 30px 20px;
+            }
+            
+            .auth-content h2 {
+                font-size: 24px;
+            }
+            
+            .auth-header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="auth-container">
+        <!-- Sidebar -->
+        <div class="auth-sidebar">
+            <div class="auth-logo">
+                <i class="fas fa-leaf"></i>
+                <h1>TerraBia</h1>
+            </div>
+            
+            <div class="auth-content">
+                <h2>Administrator Registration</h2>
+                <p>Create your administrator account to manage the TerraBia platform with full system access and control.</p>
+                
+                <ul class="features-list">
+                    <li>
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Full System Access & Control</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-chart-line"></i>
+                        <span>Advanced Analytics Dashboard</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-users-cog"></i>
+                        <span>User Management Tools</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-cogs"></i>
+                        <span>System Configuration Panel</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <div class="auth-main">
+            <div class="auth-header">
+                <h1>Create Admin Account</h1>
+                <p>Fill in the details below to register as an administrator</p>
+            </div>
+
+            <!-- Success Message (Initially Hidden) -->
+            <div class="success-message" id="successMessage">
+                <i class="fas fa-check-circle"></i>
+                <h2>Registration Successful!</h2>
+                <p>
+                    Your administrator account has been created successfully.<br>
+                    You will be redirected to the login page shortly.
+                </p>
+            </div>
+
+            <!-- Registration Form (Initially Visible) -->
+            <form class="form-container" id="registrationForm">
+                <div class="form-group">
+                    <label class="form-label required">
+                        <i class="fas fa-user"></i>
+                        Full Name
+                    </label>
+                    <input type="text" 
+                           class="form-input" 
+                           id="fullName" 
+                           placeholder="Enter your full name">
+                    <div class="validation-error" id="nameError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Please enter your full name</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">
+                        <i class="fas fa-envelope"></i>
+                        Email Address
+                    </label>
+                    <input type="email" 
+                           class="form-input" 
+                           id="email" 
+                           placeholder="admin@terraBia.com">
+                    <div class="form-help">
+                        <i class="fas fa-info-circle"></i>
+                        Use your official email address
+                    </div>
+                    <div class="validation-error" id="emailError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Please enter a valid email address</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">
+                        <i class="fas fa-phone"></i>
+                        Phone Number
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="tel" 
+                               class="form-input" 
+                               id="phone" 
+                               placeholder="+237 2 20 12 34 56">
+                        <i class="fas fa-phone-alt input-icon"></i>
+                    </div>
+                    <div class="validation-error" id="phoneError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Please enter a valid phone number</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">
+                        <i class="fas fa-key"></i>
+                        Password
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="password" 
+                               class="form-input" 
+                               id="password" 
+                               placeholder="Create a strong password">
+                        <i class="fas fa-eye input-icon" id="togglePassword"></i>
+                    </div>
+                    <div class="password-strength">
+                        <div class="strength-bar" id="passwordStrength"></div>
+                    </div>
+                    <div class="form-help">
+                        <i class="fas fa-info-circle"></i>
+                        Password must be at least 12 characters with uppercase, lowercase, numbers, and symbols
+                    </div>
+                    <div class="validation-error" id="passwordError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Password does not meet requirements</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label required">
+                        <i class="fas fa-key"></i>
+                        Confirm Password
+                    </label>
+                    <div class="input-with-icon">
+                        <input type="password" 
+                               class="form-input" 
+                               id="confirmPassword" 
+                               placeholder="Confirm your password">
+                        <i class="fas fa-eye input-icon" id="toggleConfirmPassword"></i>
+                    </div>
+                    <div class="validation-error" id="confirmPasswordError">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <span>Passwords do not match</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-briefcase"></i>
+                        Department
+                    </label>
+                    <select class="form-input" id="department">
+                        <option value="">Select department</option>
+                        <option value="administration">Administration</option>
+                        <option value="operations">Operations</option>
+                        <option value="it">IT & Technical</option>
+                        <option value="management">Management</option>
+                        <option value="support">Customer Support</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-map-marker-alt"></i>
+                        Office Location
+                    </label>
+                    <input type="text" 
+                           class="form-input" 
+                           id="officeLocation" 
+                           placeholder="Headquarters address">
+                </div>
+
+                <div class="terms-group">
+                    <input type="checkbox" id="terms" name="terms">
+                    <label for="terms">
+                        I agree to the <a href="#" onclick="showTerms()">Terms of Service</a> and <a href="#" onclick="showPrivacy()">Privacy Policy</a>. 
+                        I understand that as an administrator, I will have full access to the system and must comply with all security protocols.
+                    </label>
+                </div>
+                <div class="validation-error" id="termsError">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <span>You must agree to the terms and conditions</span>
+                </div>
+
+                <div class="security-note">
+                    <h4>
+                        <i class="fas fa-shield-alt"></i>
+                        Security Notice
+                    </h4>
+                    <p>
+                        Administrator accounts have full system access. Ensure you follow all security best practices, 
+                        including using a strong password, enabling two-factor authentication, and keeping your login 
+                        credentials confidential.
+                    </p>
+                </div>
+
+                <button type="submit" class="btn-submit" id="submitBtn">
+                    <i class="fas fa-user-plus"></i> Register Admin Account
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                Already have an admin account? <a href="login-admin.html">Login here</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form elements
+        const registrationForm = document.getElementById('registrationForm');
+        const successMessage = document.getElementById('successMessage');
+        const submitBtn = document.getElementById('submitBtn');
+        
+        // Form fields with validation
+        const formFields = {
+            fullName: {
+                element: document.getElementById('fullName'),
+                error: document.getElementById('nameError'),
+                validate: (value) => value.trim().length >= 2
+            },
+            email: {
+                element: document.getElementById('email'),
+                error: document.getElementById('emailError'),
+                validate: (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+            },
+            phone: {
+                element: document.getElementById('phone'),
+                error: document.getElementById('phoneError'),
+                validate: (value) => /^[\d\s\-\+\(\)]{10,}$/.test(value)
+            },
+            password: {
+                element: document.getElementById('password'),
+                error: document.getElementById('passwordError'),
+                validate: (value) => validatePassword(value)
+            },
+            confirmPassword: {
+                element: document.getElementById('confirmPassword'),
+                error: document.getElementById('confirmPasswordError'),
+                validate: (value) => value === document.getElementById('password').value
+            },
+            terms: {
+                element: document.getElementById('terms'),
+                error: document.getElementById('termsError'),
+                validate: (value) => value.checked
+            }
+        };
+
+        // Initialize form
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up real-time validation
+            Object.keys(formFields).forEach(field => {
+                const fieldConfig = formFields[field];
+                if (fieldConfig.element) {
+                    fieldConfig.element.addEventListener('input', function() {
+                        validateField(field);
+                    });
+                    
+                    // For password, also check confirmation
+                    if (field === 'password') {
+                        fieldConfig.element.addEventListener('input', function() {
+                            updatePasswordStrength();
+                            validateField('confirmPassword');
+                        });
+                    }
+                    
+                    // For checkbox
+                    if (field === 'terms') {
+                        fieldConfig.element.addEventListener('change', function() {
+                            validateField(field);
+                        });
+                    }
+                }
+            });
+            
+            // Password toggle
+            document.getElementById('togglePassword').addEventListener('click', function() {
+                togglePasswordVisibility('password', this);
+            });
+            
+            document.getElementById('toggleConfirmPassword').addEventListener('click', function() {
+                togglePasswordVisibility('confirmPassword', this);
+            });
+            
+            // Form submission
+            registrationForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                submitRegistration();
+            });
+        });
+
+        // Field validation
+        function validateField(fieldName) {
+            const fieldConfig = formFields[fieldName];
+            let value;
+            
+            if (fieldName === 'terms') {
+                value = fieldConfig.element;
+            } else {
+                value = fieldConfig.element.value.trim();
+            }
+            
+            const isValid = fieldConfig.validate(value);
+            
+            if (fieldName !== 'terms') {
+                if (isValid) {
+                    fieldConfig.element.classList.remove('error');
+                    fieldConfig.element.classList.add('success');
+                    fieldConfig.error.classList.remove('show');
+                } else {
+                    fieldConfig.element.classList.remove('success');
+                    fieldConfig.element.classList.add('error');
+                    fieldConfig.error.classList.add('show');
+                }
+            } else {
+                if (isValid) {
+                    fieldConfig.error.classList.remove('show');
+                } else {
+                    fieldConfig.error.classList.add('show');
+                }
+            }
+            
+            return isValid;
+        }
+
+        // Password validation
+        function validatePassword(password) {
+            // At least 12 characters
+            if (password.length < 12) return false;
+            
+            // Contains uppercase
+            if (!/[A-Z]/.test(password)) return false;
+            
+            // Contains lowercase
+            if (!/[a-z]/.test(password)) return false;
+            
+            // Contains number
+            if (!/\d/.test(password)) return false;
+            
+            // Contains special character
+            if (!/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) return false;
+            
+            return true;
+        }
+
+        // Update password strength indicator
+        function updatePasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strengthBar = document.getElementById('passwordStrength');
+            
+            if (password.length === 0) {
+                strengthBar.className = 'strength-bar';
+                strengthBar.style.width = '0%';
+                return;
+            }
+            
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 8) strength++;
+            if (password.length >= 12) strength++;
+            
+            // Complexity checks
+            if (/[A-Z]/.test(password)) strength++;
+            if (/[a-z]/.test(password)) strength++;
+            if (/\d/.test(password)) strength++;
+            if (/[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password)) strength++;
+            
+            // Update strength bar
+            if (strength <= 2) {
+                strengthBar.className = 'strength-bar strength-weak';
+            } else if (strength <= 4) {
+                strengthBar.className = 'strength-bar strength-medium';
+            } else {
+                strengthBar.className = 'strength-bar strength-strong';
+            }
+        }
+
+        // Toggle password visibility
+        function togglePasswordVisibility(fieldId, iconElement) {
+            const field = document.getElementById(fieldId);
+            const type = field.getAttribute('type') === 'password' ? 'text' : 'password';
+            field.setAttribute('type', type);
+            
+            // Toggle icon
+            iconElement.classList.toggle('fa-eye');
+            iconElement.classList.toggle('fa-eye-slash');
+        }
+
+        // Form validation
+        function validateForm() {
+            let isValid = true;
+            
+            Object.keys(formFields).forEach(field => {
+                if (!validateField(field)) {
+                    isValid = false;
+                }
+            });
+            
+            return isValid;
+        }
+
+        // Submit registration
+        function submitRegistration() {
+            if (!validateForm()) {
+                showNotification('Please fix the errors in the form before submitting.', 'error');
+                return;
+            }
+            
+            // Disable submit button and show loading
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating Account...';
+            
+            // Collect form data
+            const formData = {
+                fullName: formFields.fullName.element.value,
+                email: formFields.email.element.value,
+                phone: formFields.phone.element.value,
+                password: formFields.password.element.value,
+                department: document.getElementById('department').value,
+                officeLocation: document.getElementById('officeLocation').value,
+                registrationDate: new Date().toISOString(),
+                role: 'admin',
+                status: 'active'
+            };
+            
+            // Remove password from console log for security
+            console.log('Registration data:', { 
+                ...formData, 
+                password: '***HIDDEN***' 
+            });
+            
+            // Simulate API call with delay
+            setTimeout(() => {
+                // Save admin data to localStorage (for demo purposes)
+                const adminData = {
+                    ...formData,
+                    id: 'ADM-' + Date.now(),
+                    createdAt: new Date().toISOString()
+                };
+                
+                // Save to localStorage
+                localStorage.setItem('terraBiaAdmin', JSON.stringify(adminData));
+                localStorage.setItem('adminLoggedIn', 'false');
+                
+                // Show success message
+                registrationForm.style.display = 'none';
+                document.querySelector('.auth-footer').style.display = 'none';
+                successMessage.style.display = 'block';
+                
+                // Show success notification
+                showNotification(
+                    'Admin account created successfully! Redirecting to login...',
+                    'success'
+                );
+                
+                // Redirect to login page after 3 seconds
+                setTimeout(() => {
+                    window.location.href = 'login-admin.html';
+                }, 3000);
+                
+                // Reset form button
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fas fa-user-plus"></i> Register Admin Account';
+                
+            }, 2000);
+        }
+
+        // Show terms modal
+        function showTerms() {
+            alert('Terms of Service:\n\n1. Administrator Responsibility\n2. System Access Guidelines\n3. Security Protocols\n4. Data Protection Policies\n\nPlease contact support for full terms.');
+        }
+
+        // Show privacy policy
+        function showPrivacy() {
+            alert('Privacy Policy:\n\n1. Data Collection & Usage\n2. User Information Protection\n3. System Security Measures\n4. Compliance with Regulations\n\nPlease contact support for full privacy policy.');
+        }
+
+        // Notification system
+        function showNotification(message, type = 'info') {
+            // Remove existing notifications
+            document.querySelectorAll('.custom-notification').forEach(n => n.remove());
+            
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.className = 'custom-notification';
+            notification.innerHTML = `
+                <div class="notification-content">
+                    <i class="fas fa-${type === 'success' ? 'check-circle' : type === 'error' ? 'exclamation-circle' : 'info-circle'}"></i>
+                    <span>${message}</span>
+                </div>
+            `;
+            
+            // Style based on type
+            const styles = {
+                success: {
+                    background: '#d4edda',
+                    color: '#155724',
+                    border: '1px solid #c3e6cb'
+                },
+                error: {
+                    background: '#f8d7da',
+                    color: '#721c24',
+                    border: '1px solid #f5c6cb'
+                },
+                info: {
+                    background: '#d1ecf1',
+                    color: '#0c5460',
+                    border: '1px solid #bee5eb'
+                }
+            };
+            
+            Object.assign(notification.style, {
+                position: 'fixed',
+                top: '20px',
+                right: '20px',
+                padding: '15px 20px',
+                borderRadius: '8px',
+                boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
+                zIndex: '1000',
+                animation: 'slideIn 0.3s ease',
+                minWidth: '300px',
+                maxWidth: '400px',
+                ...styles[type]
+            });
+            
+            notification.querySelector('.notification-content').style.display = 'flex';
+            notification.querySelector('.notification-content').style.alignItems = 'center';
+            notification.querySelector('.notification-content').style.gap = '10px';
+            
+            document.body.appendChild(notification);
+            
+            // Remove after 5 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 5000);
+        }
+
+        // Add CSS for animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideIn {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOut {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            // Ctrl/Cmd + Enter to submit
+            if ((event.ctrlKey || event.metaKey) && event.key === 'Enter') {
+                event.preventDefault();
+                if (!submitBtn.disabled) {
+                    submitRegistration();
+                }
+            }
+        });
+
+        // Auto-save draft (simulated)
+        let autoSaveTimeout;
+        document.addEventListener('input', function() {
+            clearTimeout(autoSaveTimeout);
+            autoSaveTimeout = setTimeout(() => {
+                if (validateForm()) {
+                    console.log('Auto-saving registration draft...');
+                    // In a real app, save to localStorage
+                    const draft = {
+                        fullName: formFields.fullName.element.value,
+                        email: formFields.email.element.value,
+                        phone: formFields.phone.element.value,
+                        department: document.getElementById('department').value,
+                        officeLocation: document.getElementById('officeLocation').value
+                    };
+                    localStorage.setItem('adminRegistrationDraft', JSON.stringify(draft));
+                }
+            }, 2000);
+        });
+
+        // Load draft if exists
+        const draft = localStorage.getItem('adminRegistrationDraft');
+        if (draft) {
+            try {
+                const draftData = JSON.parse(draft);
+                formFields.fullName.element.value = draftData.fullName || '';
+                formFields.email.element.value = draftData.email || '';
+                formFields.phone.element.value = draftData.phone || '';
+                document.getElementById('department').value = draftData.department || '';
+                document.getElementById('officeLocation').value = draftData.officeLocation || '';
+            } catch (e) {
+                console.error('Error loading draft:', e);
+            }
+        }
+    </script>
+</body>
+</html>

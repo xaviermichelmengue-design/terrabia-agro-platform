@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERRABIA - Marketplace</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/marketplace.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <div class="dashboard-header">
+        <h1><i class="fas fa-leaf"></i> TERRABIA</h1>
+        <div class="user-info">
+            <a href="login.html" class="btn-logout" style="background: rgba(255,255,255,0.2); color: white;">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a href="register-farmer.html" class="btn-logout" style="background: white; color: #2e7d32; margin-left: 10px;">
+                <i class="fas fa-user-plus"></i> Join as Farmer
+            </a>
+        </div>
+    </div>
+
+    <div class="marketplace-container">
+        <!-- Hero Section -->
+        <div class="marketplace-header">
+            <h1>Fresh Products from Local Farmers</h1>
+            <p>Search products, farmers, locations...</p>
+            
+            <div class="search-container">
+                <input type="text" class="search-bar" id="searchInput" placeholder="Search for tomatoes, mangoes, rice, carrots...">
+                <button class="search-button" id="searchButton">
+                    <i class="fas fa-search"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Quick Search -->
+        <div class="quick-search">
+            <h3>Popular Searches</h3>
+            <div class="quick-search-tags">
+                <span class="search-tag" onclick="searchTag('tomatoes')">tomatoes</span>
+                <span class="search-tag" onclick="searchTag('mango')">mango</span>
+                <span class="search-tag" onclick="searchTag('lettuce')">lettuce</span>
+                <span class="search-tag" onclick="searchTag('bananas')">bananas</span>
+                <span class="search-tag" onclick="searchTag('rice')">rice</span>
+                <span class="search-tag" onclick="searchTag('carrots')">carrots</span>
+                <span class="search-tag" onclick="searchTag('organic')">organic</span>
+                <span class="search-tag" onclick="searchTag('fresh')">fresh</span>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="categories-section">
+            <h2 class="section-title"><i class="fas fa-layer-group"></i> Categories</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="filterByCategory('vegetables')">
+                    <div class="category-icon">
+                        <i class="fas fa-carrot"></i>
+                    </div>
+                    <h3>Vegetables</h3>
+                    <div class="category-count">24 products</div>
+                </div>
+                
+                <div class="category-card" onclick="filterByCategory('fruits')">
+                    <div class="category-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3>Fruits</h3>
+                    <div class="category-count">18 products</div>
+                </div>
+                
+                <div class="category-card" onclick="filterByCategory('cereals')">
+                    <div class="category-icon">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3>Cereals</h3>
+                    <div class="category-count">12 products</div>
+                </div>
+                
+                <div class="category-card" onclick="filterByCategory('dairy')">
+                    <div class="category-icon">
+                        <i class="fas fa-cheese"></i>
+                    </div>
+                    <h3>Dairy</h3>
+                    <div class="category-count">8 products</div>
+                </div>
+                
+                <div class="category-card" onclick="filterByCategory('meat')">
+                    <div class="category-icon">
+                        <i class="fas fa-drumstick-bite"></i>
+                    </div>
+                    <h3>Meat & Poultry</h3>
+                    <div class="category-count">6 products</div>
+                </div>
+                
+                <div class="category-card" onclick="filterByCategory('spices')">
+                    <div class="category-icon">
+                        <i class="fas fa-mortar-pestle"></i>
+                    </div>
+                    <h3>Spices & Herbs</h3>
+                    <div class="category-count">10 products</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Products -->
+        <div class="products-section">
+            <div class="products-header">
+                <h2 class="section-title"><i class="fas fa-shopping-basket"></i> Available Products</h2>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-filter="all">All</button>
+                    <button class="filter-btn" data-filter="featured">Featured</button>
+                    <button class="filter-btn" data-filter="nearby">Nearby</button>
+                    <button class="filter-btn" data-filter="discount">Discount</button>
+                    <button class="filter-btn" data-filter="organic">Organic</button>
+                </div>
+            </div>
+            
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be loaded here -->
+            </div>
+            
+            <!-- Pagination -->
+            <div class="pagination">
+                <button class="page-btn" onclick="changePage('prev')">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="page-btn active">1</button>
+                <button class="page-btn">2</button>
+                <button class="page-btn">3</button>
+                <span class="page-dots">...</span>
+                <button class="page-btn">10</button>
+                <button class="page-btn" onclick="changePage('next')">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Featured Farmers -->
+        <div class="featured-farmers">
+            <h2 class="section-title"><i class="fas fa-tractor"></i> Featured Farmers</h2>
+            <div class="farmers-grid" id="farmersGrid">
+                <!-- Farmers will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Product Detail Modal -->
+    <div class="modal-overlay" id="productDetailModal">
+        <div class="modal-content" style="max-width: 800px; max-height: 90vh; overflow-y: auto;">
+            <div class="modal-header">
+                <h2 id="modalProductTitle">Product Details</h2>
+                <button class="close-modal" onclick="closeProductModal()">&times;</button>
+            </div>
+            <div id="productDetailContent">
+                <!-- Product details will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="js/marketplace.js"></script>
+</body>
+</html>

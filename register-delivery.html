@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Créer un compte Livreur - TERRABIA</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Styles spécifiques à la page d'inscription livreur */
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 120px 20px 60px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        }
+        
+        .auth-card {
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 50px;
+            width: 100%;
+            max-width: 700px;
+        }
+        
+        .auth-header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #F2994A;
+            padding-bottom: 20px;
+            position: relative;
+        }
+        
+        .auth-header::before {
+            content: '';
+            position: absolute;
+            bottom: -3px;
+            left: 25%;
+            right: 25%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #F2994A, transparent);
+        }
+        
+        .auth-logo {
+            font-size: 2.5rem;
+            color: #F2994A;
+            margin-bottom: 10px;
+        }
+        
+        .auth-title {
+            font-size: 2rem;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        .auth-subtitle {
+            color: var(--gray-dark);
+            font-size: 1.1rem;
+        }
+        
+        .role-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(242, 153, 74, 0.1);
+            color: #F2994A;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .delivery-icon {
+            font-size: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 25px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 576px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        .form-label span {
+            color: #EB5757;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--gray-medium);
+            border-radius: var(--border-radius);
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            border-color: #F2994A;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(242, 153, 74, 0.2);
+        }
+        
+        .form-control.error {
+            border-color: #EB5757;
+        }
+        
+        .form-hint {
+            display: block;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: var(--gray-dark);
+        }
+        
+        .form-hint i {
+            color: #F2994A;
+            margin-right: 5px;
+        }
+        
+        .delivery-details {
+            background: #F8F9FA;
+            padding: 25px;
+            border-radius: var(--border-radius);
+            margin: 30px 0;
+            border-left: 4px solid #F2994A;
+        }
+        
+        .delivery-details h3 {
+            color: var(--dark-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .vehicle-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .vehicle-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .select-wrapper {
+            position: relative;
+        }
+        
+        .select-wrapper select {
+            appearance: none;
+            padding-right: 40px;
+        }
+        
+        .select-wrapper::after {
+            content: '▼';
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-medium);
+            pointer-events: none;
+        }
+        
+        .password-container {
+            position: relative;
+        }
+        
+        .password-toggle {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            color: var(--gray-medium);
+            cursor: pointer;
+            font-size: 1.1rem;
+        }
+        
+        .password-strength {
+            margin-top: 10px;
+            height: 5px;
+            background: var(--gray-medium);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .password-strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: width 0.3s ease;
+            border-radius: 5px;
+        }
+        
+        .strength-weak {
+            background: #EB5757;
+            width: 25%;
+        }
+        
+        .strength-medium {
+            background: #F2994A;
+            width: 50%;
+        }
+        
+        .strength-good {
+            background: #F2C94C;
+            width: 75%;
+        }
+        
+        .strength-strong {
+            background: #27AE60;
+            width: 100%;
+        }
+        
+        .strength-label {
+            font-size: 0.85rem;
+            margin-top: 5px;
+            text-align: right;
+        }
+        
+        .terms-container {
+            margin: 30px 0;
+            padding: 20px;
+            background: #F8F9FA;
+            border-radius: var(--border-radius);
+        }
+        
+        .terms-checkbox {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        
+        .terms-checkbox input {
+            margin-top: 5px;
+        }
+        
+        .terms-checkbox label {
+            font-size: 0.9rem;
+            color: var(--gray-dark);
+        }
+        
+        .terms-checkbox a {
+            color: #F2994A;
+            font-weight: 500;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 30px 0;
+            position: relative;
+            color: var(--gray-medium);
+        }
+        
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: var(--gray-medium);
+        }
+        
+        .divider span {
+            background: white;
+            padding: 0 15px;
+            position: relative;
+        }
+        
+        .login-link {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--gray-dark);
+        }
+        
+        .login-link a {
+            color: #F2994A;
+            font-weight: 600;
+        }
+        
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray-dark);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+        
+        .back-link:hover {
+            color: #F2994A;
+            transform: translateX(-5px);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .auth-card {
+                padding: 30px 20px;
+            }
+            
+            .auth-title {
+                font-size: 1.7rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .auth-container {
+                padding: 100px 15px 40px;
+            }
+            
+            .auth-title {
+                font-size: 1.5rem;
+            }
+            
+            .delivery-details {
+                padding: 15px;
+            }
+        }
+        
+        /* Animation de chargement */
+        .loading {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+        
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(242, 153, 74, 0.3);
+            border-radius: 50%;
+            border-top-color: #F2994A;
+            animation: spin 1s ease-in-out infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        /* Style pour les boutons d'upload */
+        .upload-area {
+            border: 2px dashed var(--gray-medium);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            background: #F8F9FA;
+        }
+        
+        .upload-area:hover {
+            border-color: #F2994A;
+            background: rgba(242, 153, 74, 0.05);
+        }
+        
+        .upload-area i {
+            font-size: 2rem;
+            color: var(--gray-medium);
+            margin-bottom: 15px;
+        }
+        
+        .upload-area p {
+            margin: 0;
+            color: var(--gray-dark);
+        }
+        
+        .upload-area small {
+            display: block;
+            margin-top: 10px;
+            color: var(--gray-medium);
+        }
+        
+        /* Style pour les documents */
+        .document-requirements {
+            background: #FFF9F0;
+            border: 1px solid #F2994A;
+            border-radius: var(--border-radius);
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .document-requirements h4 {
+            color: #F2994A;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .document-requirements ul {
+            margin-left: 20px;
+            color: var(--gray-dark);
+            font-size: 0.9rem;
+        }
+        
+        .document-requirements li {
+            margin-bottom: 5px;
+        }
+        
+        /* Style pour les options de véhicule */
+        .vehicle-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        
+        .vehicle-option {
+            flex: 1;
+            min-width: 120px;
+            text-align: center;
+            padding: 15px 10px;
+            border: 2px solid var(--gray-medium);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .vehicle-option:hover {
+            border-color: #F2994A;
+        }
+        
+        .vehicle-option.selected {
+            border-color: #F2994A;
+            background: rgba(242, 153, 74, 0.1);
+        }
+        
+        .vehicle-option i {
+            font-size: 1.5rem;
+            color: #F2994A;
+            margin-bottom: 10px;
+        }
+        
+        .vehicle-option span {
+            display: block;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="container">
+                <div class="nav-brand">
+                    <a href="index.html" class="logo">TERRABIA</a>
+                    <p class="tagline">L'économie agricole, réinventée</p>
+                </div>
+                
+                <div class="nav-menu" id="navMenu">
+                    <a href="index.html" class="nav-link">Accueil</a>
+                    <a href="roles.html" class="nav-link">Rôles</a>
+                    <a href="login.html" class="btn btn-outline">Connexion</a>
+                </div>
+                
+                <button class="nav-toggle" id="navToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Inscription Form -->
+    <section class="auth-container">
+        <div class="auth-card">
+            <a href="roles.html" class="back-link">
+                <i class="fas fa-arrow-left"></i> Retour aux rôles
+            </a>
+            
+            <div class="auth-header">
+                <h1 class="auth-logo">TERRABIA</h1>
+                <h2 class="auth-title">Create Delivery Account</h2>
+                <p class="auth-subtitle">Fill in your details to continue</p>
+                <div class="role-badge">
+                    <i class="fas fa-truck delivery-icon"></i>
+                    <span>Livreur / Transporteur</span>
+                </div>
+            </div>
+            
+            <form id="deliveryRegisterForm">
+                <!-- Informations personnelles -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="deliveryName" class="form-label">
+                            Full Name <span>*</span>
+                        </label>
+                        <input type="text" id="deliveryName" class="form-control" placeholder="John Doe" required>
+                        <span class="form-hint"><i class="fas fa-info-circle"></i> Votre nom complet</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deliveryEmail" class="form-label">
+                            Email Address <span>*</span>
+                        </label>
+                        <input type="email" id="deliveryEmail" class="form-control" placeholder="your.email@example.com" required>
+                        <span class="form-hint"><i class="fas fa-info-circle"></i> Email de contact</span>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="deliveryPhone" class="form-label">
+                            Phone Number <span>*</span>
+                        </label>
+                        <input type="tel" id="deliveryPhone" class="form-control" placeholder="+237 6 12 34 56 78" required>
+                        <span class="form-hint"><i class="fas fa-info-circle"></i> Format: +237 6 XX XX XX XX</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="deliveryAddress" class="form-label">
+                            Address
+                        </label>
+                        <input type="text" id="deliveryAddress" class="form-control" placeholder="Your address">
+                        <span class="form-hint"><i class="fas fa-info-circle"></i> Votre adresse principale</span>
+                    </div>
+                </div>
+                
+                <!-- Informations sur le véhicule -->
+                <div class="delivery-details">
+                    <h3><i class="fas fa-truck"></i> Informations du Véhicule</h3>
+                    
+                    <div class="vehicle-grid">
+                        <div class="form-group">
+                            <label class="form-label">
+                                Type de Véhicule <span>*</span>
+                            </label>
+                            <div class="vehicle-options">
+                                <div class="vehicle-option" data-type="moto">
+                                    <i class="fas fa-motorcycle"></i>
+                                    <span>Moto</span>
+                                </div>
+                                <div class="vehicle-option" data-type="car">
+                                    <i class="fas fa-car"></i>
+                                    <span>Voiture</span>
+                                </div>
+                                <div class="vehicle-option" data-type="truck">
+                                    <i class="fas fa-truck"></i>
+                                    <span>Camion</span>
+                                </div>
+                            </div>
+                            <input type="hidden" id="vehicleType" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="vehicleModel" class="form-label">
+                                Modèle du Véhicule
+                            </label>
+                            <input type="text" id="vehicleModel" class="form-control" placeholder="ex: Yamaha 125, Toyota Hilux">
+                            <span class="form-hint">Marque et modèle</span>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="licensePlate" class="form-label">
+                                Numéro d'immatriculation
+                            </label>
+                            <input type="text" id="licensePlate" class="form-control" placeholder="ex: LT 1234 AB">
+                            <span class="form-hint">Plaque d'immatriculation</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="capacity" class="form-label">
+                                Capacité de charge (kg)
+                            </label>
+                            <input type="number" id="capacity" class="form-control" placeholder="ex: 50" min="1" step="1">
+                            <span class="form-hint">Poids maximum que vous pouvez transporter</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Zone de travail -->
+                <div class="form-group">
+                    <label for="workingZones" class="form-label">
+                        Zones de travail
+                    </label>
+                    <input type="text" id="workingZones" class="form-control" placeholder="ex: Yaoundé Centre, Mvan, Etoudi">
+                    <span class="form-hint"><i class="fas fa-map-marker-alt"></i> Quartiers ou villes où vous travaillez</span>
+                </div>
+                
+                <!-- Disponibilité -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="availability" class="form-label">
+                            Disponibilité
+                        </label>
+                        <div class="select-wrapper">
+                            <select id="availability" class="form-control">
+                                <option value="">Sélectionnez...</option>
+                                <option value="full_time">Temps plein</option>
+                                <option value="part_time">Temps partiel</option>
+                                <option value="weekends">Weekends seulement</option>
+                                <option value="flexible">Flexible</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="experience" class="form-label">
+                            Expérience (années)
+                        </label>
+                        <input type="number" id="experience" class="form-control" placeholder="ex: 3" min="0" max="50">
+                    </div>
+                </div>
+                
+                <!-- Documents -->
+                <div class="form-group">
+                    <label class="form-label">Documents Requis <span>*</span></label>
+                    
+                    <div class="document-requirements">
+                        <h4>Documents à fournir :</h4>
+                        <ul>
+                            <li>Permis de conduire valide</li>
+                            <li>Carte grise du véhicule</li>
+                            <li>Assurance du véhicule</li>
+                            <li>Photo du véhicule</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Cliquez pour télécharger vos documents</p>
+                        <small>Formats acceptés: JPG, PNG, PDF (Max 5MB par fichier)</small>
+                    </div>
+                    <input type="file" id="deliveryDocuments" multiple style="display: none;" accept=".jpg,.jpeg,.png,.pdf" required>
+                    <div id="fileList" class="form-hint"></div>
+                </div>
+                
+                <!-- Mots de passe -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="deliveryPassword" class="form-label">
+                            Password <span>*</span>
+                        </label>
+                        <div class="password-container">
+                            <input type="password" id="deliveryPassword" class="form-control" placeholder="Create a strong password" required>
+                            <button type="button" class="password-toggle" id="togglePassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="password-strength-bar" id="passwordStrength"></div>
+                        </div>
+                        <div class="strength-label" id="strengthLabel">Faible</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="confirmDeliveryPassword" class="form-label">
+                            Confirm Password <span>*</span>
+                        </label>
+                        <div class="password-container">
+                            <input type="password" id="confirmDeliveryPassword" class="form-control" placeholder="Re-enter your password" required>
+                            <button type="button" class="password-toggle" id="toggleConfirmPassword">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="form-hint" id="passwordMatch"></span>
+                    </div>
+                </div>
+                
+                <div class="divider">
+                    <span></span>
+                </div>
+                
+                <!-- Conditions et newsletter -->
+                <div class="terms-container">
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="terms" required>
+                        <label for="terms">
+                            J'accepte les <a href="#">Conditions d'utilisation</a> et la 
+                            <a href="#">Politique de confidentialité</a> de TERRABIA. Je certifie que les informations fournies sont exactes.
+                        </label>
+                    </div>
+                    
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="agreement">
+                        <label for="agreement">
+                            Je m'engage à respecter les règles de livraison et à assurer la sécurité des produits transportés.
+                        </label>
+                    </div>
+                    
+                    <div class="terms-checkbox">
+                        <input type="checkbox" id="newsletter">
+                        <label for="newsletter">
+                            Je souhaite recevoir des offres de livraison, des alertes et des nouvelles par email.
+                        </label>
+                    </div>
+                </div>
+                
+                <!-- Bouton de soumission -->
+                <button type="submit" class="btn btn-primary btn-large" style="width: 100%; background: linear-gradient(135deg, #F2994A 0%, #F2C94C 100%); border: none;">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                
+                <!-- Indicateur de chargement -->
+                <div class="loading" id="loading">
+                    <div class="loading-spinner"></div>
+                    <p>Création du compte livreur en cours...</p>
+                </div>
+                
+                <!-- Lien vers connexion -->
+                <div class="login-link">
+                    Already have an account? 
+                    <a href="login.html?role=delivery">Sign In</a>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Gestion de l'affichage/masquage des mots de passe
+            const togglePassword = document.getElementById('togglePassword');
+            const passwordInput = document.getElementById('deliveryPassword');
+            const toggleConfirmPassword = document.getElementById('toggleConfirmPassword');
+            const confirmPasswordInput = document.getElementById('confirmDeliveryPassword');
+            
+            togglePassword.addEventListener('click', function() {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            toggleConfirmPassword.addEventListener('click', function() {
+                const type = confirmPasswordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                confirmPasswordInput.setAttribute('type', type);
+                this.innerHTML = type === 'password' ? '<i class="fas fa-eye"></i>' : '<i class="fas fa-eye-slash"></i>';
+            });
+            
+            // Sélection du type de véhicule
+            const vehicleOptions = document.querySelectorAll('.vehicle-option');
+            const vehicleTypeInput = document.getElementById('vehicleType');
+            
+            vehicleOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    // Retirer la sélection précédente
+                    vehicleOptions.forEach(opt => opt.classList.remove('selected'));
+                    
+                    // Ajouter la sélection
+                    this.classList.add('selected');
+                    
+                    // Mettre à jour l'input caché
+                    vehicleTypeInput.value = this.dataset.type;
+                });
+            });
+            
+            // Vérification de la force du mot de passe
+            passwordInput.addEventListener('input', function() {
+                const password = this.value;
+                const strengthBar = document.getElementById('passwordStrength');
+                const strengthLabel = document.getElementById('strengthLabel');
+                
+                // Réinitialiser
+                strengthBar.className = 'password-strength-bar';
+                
+                if (password.length === 0) {
+                    strengthBar.style.width = '0%';
+                    strengthLabel.textContent = '';
+                    return;
+                }
+                
+                let strength = 0;
+                
+                // Longueur minimale
+                if (password.length >= 8) strength += 1;
+                if (password.length >= 12) strength += 1;
+                
+                // Complexité
+                if (/[A-Z]/.test(password)) strength += 1;
+                if (/[a-z]/.test(password)) strength += 1;
+                if (/[0-9]/.test(password)) strength += 1;
+                if (/[^A-Za-z0-9]/.test(password)) strength += 1;
+                
+                // Appliquer les classes selon la force
+                if (strength <= 2) {
+                    strengthBar.className = 'password-strength-bar strength-weak';
+                    strengthLabel.textContent = 'Faible';
+                    strengthLabel.style.color = '#EB5757';
+                } else if (strength <= 4) {
+                    strengthBar.className = 'password-strength-bar strength-medium';
+                    strengthLabel.textContent = 'Moyen';
+                    strengthLabel.style.color = '#F2994A';
+                } else if (strength <= 5) {
+                    strengthBar.className = 'password-strength-bar strength-good';
+                    strengthLabel.textContent = 'Bon';
+                    strengthLabel.style.color = '#F2C94C';
+                } else {
+                    strengthBar.className = 'password-strength-bar strength-strong';
+                    strengthLabel.textContent = 'Fort';
+                    strengthLabel.style.color = '#27AE60';
+                }
+                
+                // Vérifier la correspondance des mots de passe
+                checkPasswordMatch();
+            });
+            
+            // Vérification de la correspondance des mots de passe
+            confirmPasswordInput.addEventListener('input', checkPasswordMatch);
+            
+            function checkPasswordMatch() {
+                const password = passwordInput.value;
+                const confirmPassword = confirmPasswordInput.value;
+                const matchSpan = document.getElementById('passwordMatch');
+                
+                if (confirmPassword.length === 0) {
+                    matchSpan.textContent = '';
+                    confirmPasswordInput.classList.remove('error');
+                    return;
+                }
+                
+                if (password === confirmPassword) {
+                    matchSpan.textContent = '✓ Les mots de passe correspondent';
+                    matchSpan.style.color = '#27AE60';
+                    confirmPasswordInput.classList.remove('error');
+                } else {
+                    matchSpan.textContent = '✗ Les mots de passe ne correspondent pas';
+                    matchSpan.style.color = '#EB5757';
+                    confirmPasswordInput.classList.add('error');
+                }
+            }
+            
+            // Validation du numéro de téléphone
+            const phoneInput = document.getElementById('deliveryPhone');
+            phoneInput.addEventListener('blur', function() {
+                const phone = this.value.replace(/\s+/g, '');
+                const cameroonRegex = /^\+237[679]\d{8}$/;
+                
+                if (phone && !cameroonRegex.test(phone)) {
+                    this.classList.add('error');
+                    this.nextElementSibling.textContent = 'Format invalide. Exemple: +237 6XX XX XX XX';
+                    this.nextElementSibling.style.color = '#EB5757';
+                } else {
+                    this.classList.remove('error');
+                    this.nextElementSibling.textContent = 'Format: +237 6 XX XX XX XX';
+                    this.nextElementSibling.style.color = 'var(--gray-dark)';
+                }
+            });
+            
+            // Gestion de l'upload de fichiers
+            const uploadArea = document.getElementById('uploadArea');
+            const fileInput = document.getElementById('deliveryDocuments');
+            const fileList = document.getElementById('fileList');
+            
+            uploadArea.addEventListener('click', function() {
+                fileInput.click();
+            });
+            
+            fileInput.addEventListener('change', function() {
+                const files = Array.from(this.files);
+                fileList.innerHTML = '';
+                
+                files.forEach((file, index) => {
+                    if (file.size > 5 * 1024 * 1024) {
+                        alert(`Le fichier "${file.name}" dépasse la taille maximale de 5MB`);
+                        return;
+                    }
+                    
+                    const fileItem = document.createElement('div');
+                    fileItem.className = 'file-item';
+                    fileItem.innerHTML = `
+                        <i class="fas fa-file"></i> ${file.name} (${(file.size / 1024 / 1024).toFixed(2)}MB)
+                        <button type="button" class="remove-file" data-index="${index}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    `;
+                    fileList.appendChild(fileItem);
+                });
+                
+                // Ajouter des gestionnaires d'événements pour les boutons de suppression
+                document.querySelectorAll('.remove-file').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const index = parseInt(this.dataset.index);
+                        const dt = new DataTransfer();
+                        const files = Array.from(fileInput.files);
+                        
+                        files.splice(index, 1);
+                        files.forEach(file => dt.items.add(file));
+                        
+                        fileInput.files = dt.files;
+                        this.parentElement.remove();
+                    });
+                });
+            });
+            
+            // Soumission du formulaire
+            const form = document.getElementById('deliveryRegisterForm');
+            const loading = document.getElementById('loading');
+            
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validation basique
+                const fullName = document.getElementById('deliveryName').value.trim();
+                const email = document.getElementById('deliveryEmail').value.trim();
+                const phone = document.getElementById('deliveryPhone').value.trim();
+                const vehicleType = document.getElementById('vehicleType').value;
+                const password = document.getElementById('deliveryPassword').value;
+                const confirmPassword = document.getElementById('confirmDeliveryPassword').value;
+                const terms = document.getElementById('terms').checked;
+                const files = document.getElementById('deliveryDocuments').files;
+                
+                // Vérifications
+                if (!fullName) {
+                    alert('Veuillez entrer votre nom complet');
+                    return;
+                }
+                
+                if (!email || !email.includes('@')) {
+                    alert('Veuillez entrer une adresse email valide');
+                    return;
+                }
+                
+                if (!phone) {
+                    alert('Veuillez entrer votre numéro de téléphone');
+                    return;
+                }
+                
+                if (!vehicleType) {
+                    alert('Veuillez sélectionner un type de véhicule');
+                    return;
+                }
+                
+                if (password.length < 8) {
+                    alert('Le mot de passe doit contenir au moins 8 caractères');
+                    return;
+                }
+                
+                if (password !== confirmPassword) {
+                    alert('Les mots de passe ne correspondent pas');
+                    return;
+                }
+                
+                if (files.length === 0) {
+                    alert('Veuillez télécharger au moins un document');
+                    return;
+                }
+                
+                if (!terms) {
+                    alert('Veuillez accepter les conditions d\'utilisation');
+                    return;
+                }
+                
+                // Afficher le chargement
+                loading.style.display = 'block';
+                
+                // Simuler un envoi (à remplacer par une requête AJAX réelle)
+                setTimeout(() => {
+                    loading.style.display = 'none';
+                    
+                    // Stocker les données livreur (simulation)
+                    const deliveryData = {
+                        role: 'delivery',
+                        fullName: fullName,
+                        email: email,
+                        phone: phone,
+                        address: document.getElementById('deliveryAddress').value,
+                        vehicleType: vehicleType,
+                        vehicleModel: document.getElementById('vehicleModel').value,
+                        licensePlate: document.getElementById('licensePlate').value,
+                        capacity: document.getElementById('capacity').value,
+                        workingZones: document.getElementById('workingZones').value,
+                        availability: document.getElementById('availability').value,
+                        experience: document.getElementById('experience').value,
+                        documentCount: files.length,
+                        createdAt: new Date().toISOString()
+                    };
+                    
+                    localStorage.setItem('terrabia_user', JSON.stringify(deliveryData));
+                    
+                    // Message de succès
+                    alert('Compte livreur créé avec succès !\n\nVotre compte est en attente de vérification des documents.\nVous recevrez une notification une fois approuvé.');
+                    
+                    // Redirection vers le tableau de bord livreur
+                    window.location.href = 'delivery-dashboard.html';
+                }, 2000);
+            });
+            
+            // Pré-remplir avec des données de test en développement
+            if (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1') {
+                document.getElementById('deliveryName').value = 'John Doe';
+                document.getElementById('deliveryEmail').value = 'delivery@example.com';
+                document.getElementById('deliveryPhone').value = '+237 6 12 34 56 78';
+                document.getElementById('deliveryAddress').value = 'Yaoundé, Cameroun';
+                document.getElementById('vehicleModel').value = 'Yamaha 125';
+                document.getElementById('licensePlate').value = 'LT 1234 AB';
+                document.getElementById('capacity').value = '50';
+                document.getElementById('workingZones').value = 'Yaoundé Centre, Mvan';
+                document.getElementById('experience').value = '3';
+                document.getElementById('deliveryPassword').value = 'Delivery123!';
+                document.getElementById('confirmDeliveryPassword').value = 'Delivery123!';
+                document.getElementById('terms').checked = true;
+                document.getElementById('agreement').checked = true;
+                document.getElementById('newsletter').checked = true;
+                
+                // Sélectionner un type de véhicule par défaut
+                const motoOption = document.querySelector('.vehicle-option[data-type="moto"]');
+                if (motoOption) {
+                    motoOption.click();
+                }
+                
+                // Déclencher les événements pour mettre à jour l'UI
+                passwordInput.dispatchEvent(new Event('input'));
+                confirmPasswordInput.dispatchEvent(new Event('input'));
+            }
+        });
+    </script>
+</body>
+</html>
